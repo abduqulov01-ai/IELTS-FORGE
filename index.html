@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTSForge Academy — Free IELTS Writing Lessons</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312181a'/%3E%3Cg transform='translate(14,14) scale(1.5)'%3E%3Cpath d='M12 0 Q13.5 10.5 24 12 Q13.5 13.5 12 24 Q10.5 13.5 0 12 Q10.5 10.5 12 0 Z' fill='%23c9a227'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,700&family=Caveat:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#fafaf8;
+    --panel:#ffffff;
+    --border:#e7e5df;
+    --border-soft:#eeece6;
+    --ink:#12181a;
+    --ink-soft:#3d453f;
+    --grey:#67716a;
+    --grey-soft:#98a099;
+    --green:#0b6e4f;
+    --green-dark:#053d2c;
+    --green-pale:#eef4f0;
+    --green-glow:rgba(11,110,79,.18);
+    --gold:#c9a227;
+    --gold-dark:#8a6c1f;
+    --gold-pale:#f8f5ec;
+    --gold-glow:rgba(201,162,39,.22);
+    --red:#b3261e;
+    --radius:8px;
+    --shadow-sm:none;
+    --shadow-md:0 1px 3px rgba(18,24,26,.04);
+    --shadow-lg:0 16px 40px rgba(18,24,26,.10);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;color:var(--ink);background:var(--bg);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--green);color:#fff;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg-soft);}
+  ::-webkit-scrollbar-thumb{background:#cdbf8e;border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--green);}
+
+  /* ---------- FILM GRAIN (subtle premium texture) ---------- */
+  .grain{
+    position:fixed;inset:0;z-index:998;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- AURORA BACKGROUND ---------- */
+  .aurora{
+    position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  }
+  .aurora span{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(1){width:560px;height:560px;top:-180px;left:-120px;background:rgba(11,110,79,.20);}
+  .aurora span:nth-child(2){width:480px;height:480px;top:-120px;right:-140px;background:rgba(201,162,39,.20);animation-delay:-6s;}
+  .aurora span:nth-child(3){width:420px;height:420px;bottom:-160px;left:34%;background:rgba(11,110,79,.12);animation-delay:-12s;}
+  @keyframes drift{
+    from{transform:translate(0,0) scale(1);}
+    to{transform:translate(60px,40px) scale(1.15);}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:500;
+    background:rgba(251,249,244,.82);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;position:relative;}
+  .brand-mark{position:relative;width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;}
+  .brand-mark svg{width:30px;height:30px;position:relative;z-index:1;animation:markBreathe 3.4s ease-in-out infinite;transform-origin:50% 50%;}
+  .brand-mark::after{
+    content:"";position:absolute;inset:-9px;border-radius:50%;z-index:0;
+    background:radial-gradient(circle, var(--green-glow) 0%, rgba(201,162,39,.25) 55%, transparent 72%);
+    animation:markPulse 2.8s ease-in-out infinite;
+  }
+  @keyframes markBreathe{
+    0%,100%{transform:scale(1) rotate(0deg);}
+    50%{transform:scale(1.08) rotate(4deg);}
+  }
+  @keyframes markPulse{
+    0%,100%{opacity:.45;transform:scale(.88);}
+    50%{opacity:1;transform:scale(1.22);}
+  }
+  .brand .word{font-size:1.52rem;font-weight:900;letter-spacing:-.02em;line-height:1;}
+  .brand .word b{color:var(--green);}
+  .brand .word .shine{
+    background:linear-gradient(100deg,var(--ink) 20%,var(--ink) 40%,var(--green) 48%,var(--gold) 54%,var(--ink) 62%,var(--ink) 100%);
+    background-size:260% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:wordShimmer 5s ease-in-out infinite;
+  }
+  @keyframes wordShimmer{
+    0%,15%{background-position:100% 0;}
+    50%{background-position:0 0;}
+    85%,100%{background-position:100% 0;}
+  }
+  .brand .spark{color:var(--gold);font-size:1.1rem;transform:translateY(-1px);}
+  .brand .academy{
+    font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-dark);border:1px solid var(--gold);border-radius:6px;padding:3px 7px;
+    background:var(--gold-pale);
+  }
+  @media (max-width:560px){
+    .brand .word{font-size:1.2rem;}
+    .brand-mark{width:30px;height:30px;}
+    .brand-mark svg{width:26px;height:26px;}
+  }
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .btn{
+    border:none;cursor:pointer;border-radius:999px;font-weight:800;
+    transition:transform .22s, box-shadow .22s, background .22s;
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    padding:11px 22px;font-size:.88rem;color:#fff;
+    background:var(--ink);
+  }
+  .btn-primary:hover{transform:translateY(-2px);background:var(--green-dark);}
+  .btn-ghost{
+    padding:9px 18px;font-size:.86rem;color:var(--ink);
+    background:transparent;border:1px solid var(--border);
+  }
+  .btn-ghost:hover{border-color:var(--ink);background:var(--bg-soft);}
+  .btn-gold{
+    padding:12px 28px;font-size:.92rem;color:#fff;
+    background:var(--green-dark);
+  }
+  .btn-gold:hover{transform:translateY(-2px);background:var(--ink);}
+  .user-chip{
+    display:none;align-items:center;gap:10px;
+    background:var(--panel);border:1px solid var(--border);border-radius:999px;
+    padding:6px 14px 6px 6px;font-size:.85rem;font-weight:700;color:var(--ink);
+    box-shadow:var(--shadow-sm);
+  }
+  .user-chip .avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,var(--green),var(--gold));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:.85rem;font-weight:900;
+  }
+  .user-chip .signout{border:none;background:none;cursor:pointer;color:var(--grey);font-size:.75rem;font-weight:700;}
+  .user-chip .signout:hover{color:var(--red);}
+  body.signed-in .user-chip{display:inline-flex;}
+  body.signed-in #signInBtn{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1180px;margin:0 auto;padding:96px 24px 70px;text-align:center;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--grey);font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    border:none;background:none;padding:0;
+    margin-bottom:22px;
+    animation:floatIn .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,5.6vw,4rem);font-weight:900;line-height:1.08;
+    letter-spacing:-.02em;margin:0 0 22px;
+    animation:floatIn .9s cubic-bezier(.2,.8,.2,1) .12s both;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(110deg,var(--green-dark),var(--green) 35%,var(--gold) 60%,var(--green-dark) 90%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 7s ease-in-out infinite alternate;
+  }
+  @keyframes gradShift{
+    from{background-position:0% 50%;}
+    to{background-position:100% 50%;}
+  }
+  .hero p{
+    color:var(--grey);max-width:640px;margin:0 auto 36px;font-size:1.08rem;line-height:1.75;
+    animation:floatIn .9s cubic-bezier(.2,.8,.2,1) .24s both;
+  }
+  .hero .cta-row{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    animation:floatIn .9s cubic-bezier(.2,.8,.2,1) .36s both;
+  }
+  .hero .stats{
+    display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:58px;
+    animation:floatIn .9s cubic-bezier(.2,.8,.2,1) .5s both;
+  }
+  .hero .stat{min-width:120px;}
+  .hero .stat .n{font-size:1.7rem;font-weight:900;color:var(--green-dark);}
+  .hero .stat .n em{color:var(--gold);font-style:normal;}
+  .hero .stat .l{font-size:.78rem;color:var(--grey);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:4px;}
+  @keyframes floatIn{
+    from{opacity:0;transform:translateY(28px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1180px;margin:0 auto;padding:96px 24px;border-top:1px solid var(--border-soft);}
+  section:first-of-type{border-top:none;}
+  .sec-eyebrow{color:var(--grey);font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;}
+  .sec-title{font-size:2rem;font-weight:900;letter-spacing:-.015em;margin:0 0 14px;}
+  .sec-desc{color:var(--grey);max-width:680px;line-height:1.7;margin-bottom:44px;}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- LESSON CARDS ---------- */
+  .lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:34px;}
+  .lesson-card{
+    position:relative;background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;overflow:hidden;box-shadow:none;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
+    display:flex;flex-direction:column;
+  }
+  .lesson-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--border-soft);}
+  .lesson-cover{
+    height:130px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.5);font-size:2.6rem;
+    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;
+  }
+  .lesson-cover.day1{background:linear-gradient(130deg,var(--ink) 0%,var(--green-dark) 62%,var(--green) 100%);}
+  .lesson-cover.day2{background:linear-gradient(130deg,var(--green-dark) 0%,var(--ink) 55%,var(--green) 100%);}
+  .lesson-cover.day3{background:linear-gradient(130deg,var(--ink) 0%,var(--gold-dark) 62%,var(--gold) 100%);}
+  .lesson-cover.day4{background:linear-gradient(130deg,var(--green-dark) 0%,var(--green) 60%,var(--ink) 100%);}
+  .lesson-cover.day5{background:linear-gradient(130deg,var(--ink) 0%,var(--green) 58%,var(--green-dark) 100%);}
+  .lesson-cover.t2a{background:linear-gradient(130deg,var(--gold-dark) 0%,var(--ink) 55%,var(--green-dark) 100%);}
+  .lesson-cover.t2b{background:linear-gradient(130deg,var(--green-dark) 0%,var(--gold-dark) 65%,var(--green) 100%);}
+  .lesson-cover::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 80% -20%, rgba(201,162,39,.45), transparent 55%);
+  }
+  .lesson-cover::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 61%);
+    transform:translateX(-140%);
+    animation:coverSheen 6s ease-in-out infinite;
+  }
+  .lesson-card:nth-child(2) .lesson-cover::before{animation-delay:.6s;}
+  .lesson-card:nth-child(3) .lesson-cover::before{animation-delay:1.2s;}
+  .lesson-card:nth-child(4) .lesson-cover::before{animation-delay:1.8s;}
+  .lesson-card:nth-child(5) .lesson-cover::before{animation-delay:2.4s;}
+  .lesson-card:nth-child(6) .lesson-cover::before{animation-delay:3s;}
+  .lesson-card:nth-child(7) .lesson-cover::before{animation-delay:3.6s;}
+  @keyframes coverSheen{
+    0%,25%{transform:translateX(-140%);}
+    65%,100%{transform:translateX(140%);}
+  }
+  .lesson-card:hover .lesson-cover::before{animation-duration:1.4s;}
+  .lesson-cover .day-pill{
+    position:absolute;top:14px;left:16px;z-index:1;
+    color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .premium-ribbon{
+    position:absolute;top:14px;right:16px;z-index:1;
+    color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    opacity:.85;
+  }
+  .lesson-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;}
+  .lesson-body h3{margin:0 0 6px;font-size:1.1rem;font-weight:800;}
+  .lesson-body p{color:var(--grey);font-size:.88rem;line-height:1.6;margin:0 0 14px;}
+  .lesson-tags{display:flex;flex-wrap:wrap;gap:0;margin-bottom:18px;font-size:.76rem;color:var(--grey);}
+  .lesson-tags span{font-weight:600;}
+  .lesson-tags span:not(:last-child)::after{content:"·";margin:0 8px;color:var(--border);}
+  .lesson-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--border-soft);}
+  .price{font-weight:900;font-size:1rem;color:var(--ink);}
+  .price small{display:block;font-size:.7rem;color:var(--grey);font-weight:600;}
+  .lock-btn{
+    padding:10px 20px;font-size:.85rem;border-radius:999px;border:none;cursor:pointer;
+    font-weight:700;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .22s, background .22s;
+  }
+  .lock-btn.unlocked{
+    background:var(--ink);color:#fff;
+  }
+  .lock-btn:hover{transform:translateY(-2px);background:var(--green-dark);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .step{
+    background:transparent;border:none;border-top:1px solid var(--border-soft);border-radius:0;
+    padding:24px 0 0;box-shadow:none;transition:.25s;
+  }
+  .step:hover{transform:translateX(4px);}
+  .step .n{
+    width:auto;height:auto;border-radius:0;display:block;
+    background:none;color:var(--border);font-weight:900;margin-bottom:14px;font-size:1.6rem;font-family:'Playfair Display',serif;font-style:italic;
+  }
+  .step h4{margin:0 0 8px;font-size:1rem;}
+  .step p{margin:0;color:var(--grey);font-size:.87rem;line-height:1.65;}
+
+  /* ---------- PRICING ---------- */
+  .price-wrap{display:flex;justify-content:center;}
+  .price-card{
+    position:relative;max-width:440px;width:100%;text-align:center;
+    background:var(--panel);
+    border:1px solid var(--border);border-radius:10px;padding:44px 36px 40px;
+    box-shadow:none;
+  }
+  .price-card .crown{display:none;}
+  .price-card h3{margin:0 0 4px;font-size:1.1rem;font-weight:800;letter-spacing:.02em;color:var(--grey);text-transform:uppercase;font-size:.78rem;}
+  .price-card .amount{
+    font-size:2.9rem;font-weight:900;margin:16px 0 2px;color:var(--ink);
+  }
+  .price-card .per{color:var(--grey);font-size:.85rem;font-weight:600;margin-bottom:24px;}
+  .price-card ul{list-style:none;margin:0 0 28px;padding:0;text-align:left;display:grid;gap:10px;}
+  .price-card li{font-size:.9rem;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-start;}
+  .price-card li::before{content:"—";flex:none;color:var(--green-dark);font-weight:700;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--border);background:transparent;padding:46px 24px;text-align:center;}
+  .foot-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:18px;}
+  .tg-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:0;
+    border:none;border-radius:0;background:none;
+    color:var(--grey);font-size:.85rem;font-weight:600;transition:.25s;
+    border-bottom:1px solid transparent;
+  }
+  .tg-pill:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  footer p{color:var(--grey-soft);font-size:.8rem;}
+
+  /* ---------- MODALS ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:900;
+    background:rgba(18,24,26,.45);backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;padding:22px;
+    opacity:0;visibility:hidden;transition:opacity .45s ease, visibility .45s;
+  }
+  .modal-backdrop.open{opacity:1;visibility:visible;}
+  .modal{
+    width:100%;max-width:430px;background:#fff;border-radius:10px;
+    border:1px solid var(--border);box-shadow:var(--shadow-lg);
+    padding:38px 34px 34px;position:relative;overflow:hidden;
+    transform:translateY(46px) scale(.92);opacity:0;filter:blur(6px);
+    transition:transform .55s cubic-bezier(.2,.9,.25,1.15), opacity .45s ease, filter .45s ease;
+  }
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1);opacity:1;filter:blur(0);}
+  .modal::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,var(--green-dark),var(--green),var(--gold));
+  }
+  .modal .close-x{
+    position:absolute;top:14px;right:16px;border:none;background:none;cursor:pointer;
+    font-size:1.15rem;color:var(--grey);padding:6px;line-height:1;
+  }
+  .modal .close-x:hover{color:var(--ink);}
+  .modal h3{margin:0 0 6px;font-size:1.3rem;font-weight:900;}
+  .modal .sub{color:var(--grey);font-size:.87rem;margin-bottom:24px;line-height:1.6;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-bottom:6px;}
+  .field input{
+    width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--border);
+    background:var(--bg);font-size:.94rem;font-family:inherit;color:var(--ink);
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field input:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px var(--green-glow);}
+  .modal .btn-primary{width:100%;padding:14px;font-size:.95rem;margin-top:8px;}
+  .modal .err-msg{color:var(--red);font-size:.8rem;font-weight:700;margin-top:10px;display:none;}
+  .modal .err-msg.show{display:block;animation:shake .4s ease;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    75%{transform:translateX(6px);}
+  }
+  .pay-steps{display:grid;gap:10px;margin:0 0 20px;padding:0;list-style:none;}
+  .pay-steps li{
+    background:var(--bg);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;font-size:.85rem;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-start;
+  }
+  .pay-steps li b{color:var(--green-dark);}
+  .pay-steps .icon{flex:none;}
+  .divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--grey-soft);font-size:.75rem;font-weight:700;letter-spacing:.1em;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border);}
+  .success-burst{
+    text-align:center;padding:14px 0 6px;display:none;
+  }
+  .success-burst.show{display:block;animation:floatIn .5s ease;}
+  .success-burst .big{font-size:2.6rem;}
+  .success-burst h4{margin:8px 0 4px;font-size:1.1rem;font-weight:900;color:var(--green-dark);}
+  .success-burst p{color:var(--grey);font-size:.85rem;margin:0;}
+
+  /* toast */
+  #toast{
+    position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);
+    background:var(--ink);color:#fff;font-size:.88rem;font-weight:700;
+    border-radius:999px;padding:13px 26px;z-index:1000;
+    box-shadow:var(--shadow-lg);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1.2), opacity .4s;
+    pointer-events:none;max-width:90vw;text-align:center;
+  }
+  #toast.show{transform:translate(-50%,0);opacity:1;}
+
+  /* ---------- MOTION LAYER ---------- */
+  /* scroll progress bar */
+  #scrollProgress{
+    position:fixed;top:0;left:0;height:3px;width:0%;z-index:999;
+    background:linear-gradient(90deg,var(--green-dark),var(--green),var(--gold));
+    transition:width .15s ease-out;
+    box-shadow:0 0 10px var(--gold-glow);
+  }
+  /* header compacts on scroll */
+  header{transition:box-shadow .35s ease;}
+  header .header-inner{transition:padding .35s ease;}
+  header.compact{box-shadow:0 6px 24px rgba(18,24,26,.08);}
+  header.compact .header-inner{padding:8px 24px;}
+  /* click ripple on every button */
+  .btn,.lock-btn{position:relative;overflow:hidden;}
+  .ripple{
+    position:absolute;border-radius:50%;pointer-events:none;
+    background:rgba(255,255,255,.55);
+    transform:scale(0);opacity:.8;
+    animation:rippleGo .6s ease-out forwards;
+  }
+  .btn-ghost .ripple{background:var(--green-glow);}
+  @keyframes rippleGo{
+    to{transform:scale(4);opacity:0;}
+  }
+  /* 3D tilt for lesson cards (JS drives the transform) */
+  .lesson-card{will-change:transform;}
+  .lesson-card.tilting{transition:box-shadow .3s;}
+  /* step icon wiggle */
+  .step:hover .n{animation:wiggle .5s ease;}
+  @keyframes wiggle{
+    0%,100%{transform:rotate(0);}
+    25%{transform:rotate(-8deg) scale(1.1);}
+    75%{transform:rotate(8deg) scale(1.1);}
+  }
+  /* ribbon + button state flip when premium toggles */
+  .flip-in{animation:flipIn .6s cubic-bezier(.2,.8,.2,1);}
+  @keyframes flipIn{
+    from{transform:rotateX(90deg);opacity:0;}
+    to{transform:rotateX(0);opacity:1;}
+  }
+  /* count-up pulse when a stat lands */
+  .stat .n.landed{animation:statPop .45s cubic-bezier(.2,.9,.3,1.4);}
+  @keyframes statPop{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.18);}
+    100%{transform:scale(1);}
+  }
+  /* confetti pieces */
+  .confetti{
+    position:fixed;top:-14px;z-index:1200;pointer-events:none;
+    width:10px;height:14px;border-radius:2px;opacity:.95;
+    animation:confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{transform:translateY(105vh) rotate(720deg);opacity:.7;}
+  }
+  /* brand spark twinkle */
+  .brand .spark{display:inline-block;animation:twinkle 2.6s ease-in-out infinite;}
+  @keyframes twinkle{
+    0%,100%{transform:translateY(-1px) scale(1);opacity:1;}
+    50%{transform:translateY(-1px) scale(1.35) rotate(20deg);opacity:.75;}
+  }
+  /* price card gentle levitate */
+  .price-card{animation:levitate 5s ease-in-out infinite alternate;}
+  @keyframes levitate{
+    from{transform:translateY(0);}
+    to{transform:translateY(-8px);}
+  }
+  /* ---------- CINEMATIC INTRO GATE ---------- */
+  #introGate{
+    position:fixed;inset:0;z-index:2000;
+    background:
+      radial-gradient(circle at 50% 12%, rgba(201,162,39,.14), transparent 45%),
+      radial-gradient(circle at 50% 30%, #10382a, #071710 72%);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:24px;overflow:hidden;
+    transition:transform 1.1s cubic-bezier(.65,0,.35,1), opacity .9s ease, visibility 1.1s;
+  }
+  #introGate.lift{transform:translateY(-100%);opacity:.4;visibility:hidden;pointer-events:none;}
+  .gate-spark{
+    position:absolute;color:var(--gold);pointer-events:none;user-select:none;
+    animation:sparkFloat ease-in-out infinite alternate;
+    text-shadow:0 0 18px var(--gold-glow);
+  }
+  @keyframes sparkFloat{
+    from{transform:translateY(0) scale(1);opacity:.35;}
+    to{transform:translateY(-26px) scale(1.25);opacity:.9;}
+  }
+  .gate-inner{max-width:900px;position:relative;z-index:1;}
+  .gate-line1{
+    font-size:clamp(3rem,10vw,6.8rem);font-weight:900;letter-spacing:-.03em;
+    color:#f7f3e6;line-height:1.05;
+    animation:zoomFromBg 1.5s cubic-bezier(.2,.85,.25,1) both;
+    text-shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+  .gate-line1 .gold{
+    background:linear-gradient(110deg,var(--gold),#f0d476 45%,var(--gold-dark) 80%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 4s ease-in-out infinite alternate;
+  }
+  @keyframes zoomFromBg{
+    from{opacity:0;transform:scale(6.5);filter:blur(22px);}
+    55%{opacity:1;}
+    to{opacity:1;transform:scale(1);filter:blur(0);}
+  }
+  .gate-line2{
+    margin-top:18px;
+    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;
+    font-size:clamp(1.25rem,3.6vw,2.2rem);color:#d8cfae;
+    animation:slideFromLeft 1s cubic-bezier(.2,.85,.25,1) 1.55s both;
+  }
+  .gate-line2 strong{
+    font-family:'Inter',sans-serif;font-style:normal;font-weight:900;letter-spacing:-.01em;
+    background:linear-gradient(110deg,#3ddc9b,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    white-space:nowrap;
+  }
+  @keyframes slideFromLeft{
+    from{opacity:0;transform:translateX(-130px) skewX(-8deg);filter:blur(6px);}
+    to{opacity:1;transform:translateX(0) skewX(0);filter:blur(0);}
+  }
+  #gateBtn{
+    margin-top:44px;padding:17px 40px;font-size:1.02rem;
+    animation:gateBtnIn .9s cubic-bezier(.2,.85,.25,1) 2.7s both, gatePulse 2.4s ease-in-out 3.8s infinite;
+  }
+  @keyframes gateBtnIn{
+    from{opacity:0;transform:translateY(34px) scale(.9);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  @keyframes gatePulse{
+    0%,100%{box-shadow:0 10px 28px var(--gold-glow);}
+    50%{box-shadow:0 10px 46px rgba(201,162,39,.55), 0 0 0 10px rgba(201,162,39,.08);}
+  }
+  body.gated{overflow:hidden;}
+  /* page rises slowly after the gate opens */
+  body.rise header, body.rise .hero, body.rise section, body.rise footer{
+    animation:pageRise 1.25s cubic-bezier(.2,.8,.2,1) both;
+  }
+  body.rise .hero{animation-delay:.15s;}
+  body.rise section{animation-delay:.3s;}
+  body.rise footer{animation-delay:.4s;}
+  @keyframes pageRise{
+    from{opacity:0;transform:translateY(70px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  /* gold shine sweep across primary CTAs on hover */
+  .btn-gold::after,.btn-primary::after{
+    content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+    transform:skewX(-20deg);transition:left .6s ease;
+  }
+  .btn-gold:hover::after,.btn-primary:hover::after{left:130%;}
+  /* lesson cover emoji lifts on hover */
+  .lesson-cover{transition:none;}
+  .lesson-cover > :last-child{display:inline-block;transition:transform .45s cubic-bezier(.2,.9,.3,1.4);}
+  .lesson-card:hover .lesson-cover{filter:saturate(1.15);}
+
+  /* ---------- START-LEARNING CHOOSER ---------- */
+  #chooser{
+    position:fixed;inset:0;z-index:1500;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,162,39,.12), transparent 50%),
+      radial-gradient(circle at 50% 100%, rgba(11,110,79,.16), transparent 55%),
+      rgba(7,23,16,.92);
+    backdrop-filter:blur(14px);
+    display:none;align-items:center;justify-content:center;
+    padding:24px;overflow:hidden;
+  }
+  #chooser.open{display:flex;}
+  .chooser-inner{width:100%;max-width:980px;text-align:center;}
+  .chooser-title{
+    color:#f7f3e6;font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:900;letter-spacing:-.02em;
+    margin:0 0 30px;
+  }
+  #chooser.open .chooser-title{animation:chooserFade .7s ease both;}
+  .chooser-title em{
+    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;
+    color:var(--gold);
+  }
+  @keyframes chooserFade{from{opacity:0;}to{opacity:1;}}
+  .choose-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-bottom:38px;}
+  .choose-panel{
+    border-radius:24px;padding:38px 30px 34px;text-align:left;position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .choose-panel h3{margin:0 0 8px;font-size:1.45rem;font-weight:900;color:#fff;}
+  .choose-panel p{margin:0 0 20px;font-size:.92rem;line-height:1.65;color:rgba(255,255,255,.75);}
+  .choose-panel .panel-tag{
+    display:inline-block;font-size:.7rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+    border-radius:999px;padding:5px 13px;margin-bottom:16px;
+  }
+  .panel-t1{
+    background:linear-gradient(150deg,#0d5c42,var(--green-dark) 75%);
+    box-shadow:0 30px 70px rgba(0,0,0,.4), 0 0 0 1px rgba(61,220,155,.15);
+    cursor:pointer;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  }
+  .panel-t1:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 40px 90px rgba(0,0,0,.5), 0 0 40px rgba(61,220,155,.18);}
+  .panel-t1 .panel-tag{background:rgba(61,220,155,.18);color:#3ddc9b;border:1px solid rgba(61,220,155,.4);}
+  .panel-t1 .go{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(120deg,var(--gold),#e6c65a);color:#221a03;
+    font-weight:800;font-size:.9rem;border-radius:999px;padding:12px 24px;
+  }
+  .panel-t2{
+    background:linear-gradient(150deg,#1a2233,#10141f 75%);
+    box-shadow:0 30px 70px rgba(0,0,0,.4);
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  }
+  .panel-t2:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 40px 90px rgba(0,0,0,.5), 0 0 40px rgba(201,162,39,.16);}
+  .panel-t2 .panel-tag{background:rgba(201,162,39,.16);color:var(--gold);border:1px solid rgba(201,162,39,.4);}
+  .panel-t2 .coming-soon{
+    display:inline-block;
+    font-size:1.05rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);border:1.5px dashed rgba(201,162,39,.55);
+    border-radius:12px;padding:13px 26px;
+  }
+  /* motion: Task 1 rises from the bottom, Task 2 descends from the top */
+  #chooser.open .panel-t1{animation:panelUp .85s cubic-bezier(.2,.85,.25,1) .15s both;}
+  #chooser.open .panel-t2{animation:panelDown .85s cubic-bezier(.2,.85,.25,1) .3s both;}
+  @keyframes panelUp{from{opacity:0;transform:translateY(110px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes panelDown{from{opacity:0;transform:translateY(-110px);}to{opacity:1;transform:translateY(0);}}
+  /* telegram links: left / right / zooming from the background */
+  .chooser-links{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .chooser-links .tg-pill{padding:9px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);color:#f3eeda;}
+  .chooser-links .tg-pill:hover{background:rgba(201,162,39,.18);border-color:var(--gold);color:#fff;transform:translateY(-2px);}
+  .chooser-links .tg-main{
+    font-size:1.12rem;padding:14px 28px;font-weight:900;
+    background:linear-gradient(120deg,rgba(201,162,39,.24),rgba(11,110,79,.24));
+    border:1.5px solid var(--gold);color:#ffe9a8;
+    box-shadow:0 0 34px rgba(201,162,39,.3);
+  }
+  #chooser.open .tg-left{animation:tgLeft .8s cubic-bezier(.2,.85,.25,1) .55s both;}
+  #chooser.open .tg-right{animation:tgRight .8s cubic-bezier(.2,.85,.25,1) .55s both;}
+  #chooser.open .tg-main{animation:tgZoom .9s cubic-bezier(.2,.85,.25,1) .7s both;}
+  @keyframes tgLeft{from{opacity:0;transform:translateX(-140px);}to{opacity:1;transform:translateX(0);}}
+  @keyframes tgRight{from{opacity:0;transform:translateX(140px);}to{opacity:1;transform:translateX(0);}}
+  @keyframes tgZoom{from{opacity:0;transform:scale(4.5);filter:blur(10px);}to{opacity:1;transform:scale(1);filter:blur(0);}}
+  .chooser-close{
+    position:absolute;top:22px;right:26px;border:none;cursor:pointer;
+    background:rgba(255,255,255,.1);color:#f3eeda;font-size:1.05rem;
+    width:42px;height:42px;border-radius:50%;
+    transition:.25s;
+  }
+  .chooser-close:hover{background:rgba(179,38,30,.35);transform:rotate(90deg);}
+
+  /* ---------- MICRO COMETS (background) ---------- */
+  .comet{
+    position:fixed;z-index:-1;pointer-events:none;
+    width:var(--size);height:var(--size);border-radius:50%;
+    background:radial-gradient(circle, var(--core) 30%, transparent 75%);
+    box-shadow:0 0 14px 4px var(--glow);
+    will-change:transform,opacity;
+  }
+  .comet::before{
+    content:"";position:absolute;left:50%;top:50%;height:2.5px;width:130px;
+    margin-top:-1.25px;border-radius:2px;
+    background:linear-gradient(90deg, var(--glow), transparent);
+    transform:rotate(var(--angle));transform-origin:left center;
+  }
+
+  /* ---------- RUNAWAY "NOT READY" BUTTON ---------- */
+  #nopeBtn{
+    display:inline-block;margin-top:16px;cursor:pointer;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.28);
+    color:#c3cfc8;font-size:.85rem;font-weight:700;
+    border-radius:999px;padding:11px 26px;
+    position:relative;z-index:1;
+    opacity:0;animation:gateBtnIn .9s cubic-bezier(.2,.85,.25,1) 3.1s both;
+    transition:left .3s cubic-bezier(.2,.85,.25,1), top .3s cubic-bezier(.2,.85,.25,1);
+    will-change:left, top;
+  }
+
+  /* ---------- DIAGNOSTIC WORKSPACE (light) ---------- */
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
+  @media(max-width:920px){.work-grid{grid-template-columns:1fr;}}
+  .wpanel{
+    background:#fff;border:1.5px solid #d8cda8;border-radius:22px;
+    box-shadow:var(--shadow-md);padding:26px;
+  }
+  .wpanel h3{margin:0 0 4px;font-size:1.12rem;font-weight:800;color:var(--ink);}
+  .wpanel .wsub{color:var(--grey);font-size:.85rem;margin:0 0 20px;}
+  .dtabs{display:flex;gap:6px;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:20px;}
+  .dtab{
+    flex:1;border:none;cursor:pointer;border-radius:9px;padding:11px 10px;
+    background:none;color:var(--grey);font-size:.85rem;font-weight:800;
+    transition:.3s cubic-bezier(.2,.85,.25,1);
+  }
+  .dtab[aria-selected="true"]{
+    background:linear-gradient(120deg,var(--green-dark),var(--green));color:#fff;
+    box-shadow:0 6px 18px var(--green-glow);
+  }
+  .dpanel[hidden]{display:none;}
+  .dropzone{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:13px;text-align:center;cursor:pointer;overflow:hidden;
+    border:2px dashed rgba(11,110,79,.4);border-radius:16px;
+    background:rgba(11,110,79,.035);
+    padding:42px 22px;min-height:250px;
+    transition:transform .3s cubic-bezier(.2,.85,.25,1), border-color .3s, box-shadow .3s;
+    animation:dzBreathe 3.6s ease-in-out infinite;
+  }
+  @keyframes dzBreathe{
+    0%,100%{border-color:rgba(11,110,79,.3);box-shadow:0 0 0 0 rgba(11,110,79,0);}
+    50%{border-color:rgba(11,110,79,.6);box-shadow:0 0 26px rgba(11,110,79,.10);}
+  }
+  .dropzone:hover .dz-illu{transform:translateY(-6px) scale(1.06);}
+  .dropzone.dragover{
+    animation:none;border-style:solid;border-color:var(--green);
+    box-shadow:0 0 40px var(--green-glow), inset 0 0 34px rgba(11,110,79,.08);
+    transform:scale(.975);background:rgba(11,110,79,.07);
+  }
+  .dropzone.processing{animation:none;border-style:solid;border-color:var(--green);}
+  .dropzone .shimmer{
+    position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:linear-gradient(100deg, transparent 20%, rgba(201,162,39,.30) 50%, transparent 80%);
+    transform:translateX(-100%);
+  }
+  .dropzone.processing .shimmer{opacity:1;animation:dzSweep 1.1s ease-in-out infinite;}
+  @keyframes dzSweep{to{transform:translateX(100%);}}
+  .dz-illu{
+    width:82px;height:82px;border-radius:22px;font-size:2rem;
+    background:linear-gradient(135deg, rgba(11,110,79,.14), rgba(201,162,39,.12));
+    border:1px solid rgba(11,110,79,.3);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .4s cubic-bezier(.2,.85,.25,1);
+  }
+  .dropzone p{margin:0;color:var(--ink-soft);font-size:.92rem;font-weight:600;}
+  .dropzone .hint{color:var(--grey-soft);font-size:.76rem;font-weight:500;}
+  .dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+  .file-chip{
+    display:none;align-items:center;gap:10px;margin-top:14px;
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:10px 14px;
+    font-size:.83rem;color:var(--ink-soft);
+  }
+  .file-chip.show{display:inline-flex;animation:floatIn .5s ease both;}
+  .file-chip .fx{color:var(--green-dark);font-weight:800;}
+  #liveEssay{
+    width:100%;min-height:240px;background:var(--bg-soft);border:1.5px solid var(--border);
+    border-radius:16px;color:var(--ink);padding:16px;font-size:.94rem;line-height:1.7;
+    resize:vertical;font-family:inherit;transition:border-color .25s, box-shadow .25s, background .25s;
+  }
+  #liveEssay:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px var(--green-glow);}
+  .type-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;}
+  #liveCount{color:var(--grey);font-size:.8rem;font-weight:600;}
+  .score-hero{
+    display:flex;align-items:center;gap:20px;
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:16px;
+    padding:20px;margin-bottom:16px;
+  }
+  .score-ring{position:relative;width:112px;height:112px;flex:none;}
+  .score-ring svg{transform:rotate(-90deg);}
+  .score-ring .track{stroke:rgba(11,110,79,.12);}
+  .score-ring .fill{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.85,.25,1);}
+  .score-num{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:900;font-size:1.9rem;color:var(--green-dark);letter-spacing:-.02em;
+  }
+  .score-num small{font-size:.6rem;font-weight:800;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;}
+  .score-meta{flex:1;}
+  .score-meta .headline{font-weight:800;font-size:1rem;margin-bottom:6px;color:var(--ink);}
+  .score-meta .note{color:var(--grey);font-size:.82rem;line-height:1.6;}
+  .dacc{display:grid;gap:10px;}
+  .dacc-card{
+    background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  .dacc-card:hover{border-color:var(--green);box-shadow:0 0 22px rgba(11,110,79,.10);}
+  .dacc-head{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    padding:15px 17px;font-size:.9rem;font-weight:800;text-align:left;
+  }
+  .dacc-head .band{
+    min-width:42px;text-align:center;font-weight:900;font-size:1.02rem;border-radius:10px;padding:5px 10px;
+    background:var(--gold-pale);color:var(--gold-dark);border:1px solid rgba(201,162,39,.4);
+  }
+  .dacc-head .band.good{background:var(--green-pale);color:var(--green-dark);border-color:rgba(11,110,79,.35);}
+  .dacc-head .chev{transition:transform .35s cubic-bezier(.2,.85,.25,1);color:var(--grey);}
+  .dacc-card.open .chev{transform:rotate(180deg);}
+  .dacc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.85,.25,1);}
+  .dacc-inner{padding:0 17px 15px;}
+  .dfb{list-style:none;margin:0;padding:0;display:grid;gap:7px;}
+  .dfb li{
+    font-size:.82rem;line-height:1.6;color:var(--ink-soft);
+    background:var(--bg-soft);border-left:3px solid var(--border);border-radius:8px;padding:9px 12px;
+  }
+  .dfb li.good{border-left-color:var(--green);background:var(--green-pale);}
+  .dfb li.warn{border-left-color:var(--gold);background:var(--gold-pale);}
+  .dfb li.bad{border-left-color:var(--red);background:#f8ebe9;}
+  .dfb li.tip{border-left-color:#28457e;background:#eef2fa;font-style:italic;}
+  .doc-offer{
+    display:none;margin-top:18px;
+    background:var(--bg-soft);
+    border:1px solid var(--border);border-radius:10px;padding:20px;
+  }
+  .doc-offer.show{display:block;animation:floatIn .6s cubic-bezier(.2,.85,.25,1) both;}
+  .doc-offer h4{margin:0 0 6px;font-size:.98rem;color:var(--ink);}
+  .doc-offer p{margin:0 0 14px;font-size:.84rem;color:var(--ink-soft);line-height:1.6;}
+  .doc-offer .row{display:flex;gap:10px;flex-wrap:wrap;}
+
+  /* ---------- SCRAMBLE HEADLINE STAGE ---------- */
+  .scramble-stage{position:relative;max-width:1020px;margin:0 auto 26px;}
+  #scrambleH1{
+    position:relative;margin:0;
+    font-size:clamp(2.1rem,5.4vw,3.9rem);font-weight:900;line-height:1.14;letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  #scrambleH1 .sl{
+    display:inline-block;position:relative;z-index:2;pointer-events:none;
+    will-change:transform;
+    transition:color .6s ease;
+  }
+  #stageCta{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    z-index:1;
+    font-size:1.08rem;padding:17px 42px;
+    animation:gatePulse 2.4s ease-in-out 1.5s infinite;
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .scramble-stage.done #stageCta{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.85);}
+
+  /* ---------- EXAMINER PROMO CARD (replaces the always-open input zone) ---------- */
+  .examiner-promo{
+    position:relative;overflow:hidden;
+    background:var(--panel);
+    border:1px solid var(--border);border-radius:10px;
+    box-shadow:none;
+    padding:48px 44px;display:flex;align-items:center;gap:44px;
+    isolation:isolate;
+  }
+  .examiner-promo::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:1;
+    background:linear-gradient(90deg,var(--ink),var(--green-dark),var(--gold),var(--ink));
+    background-size:300% 100%;
+    animation:promoBorder 9s ease infinite;
+  }
+  @keyframes promoBorder{
+    0%,100%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+  }
+  .examiner-promo .ep-icon{
+    flex:none;width:100px;height:100px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:2.7rem;
+    background:var(--ink);color:#fff;
+    box-shadow:none;
+    animation:epFloat 4.5s ease-in-out infinite;
+  }
+  @keyframes epFloat{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-12px) rotate(3deg);}
+  }
+  .examiner-promo .ep-body{flex:1;min-width:0;}
+  .examiner-promo h3{margin:0 0 10px;font-size:1.5rem;font-weight:900;letter-spacing:-.01em;}
+  .examiner-promo p{margin:0 0 22px;color:var(--ink-soft);font-size:.98rem;line-height:1.7;max-width:640px;}
+  .ep-badges{display:flex;flex-wrap:wrap;gap:0;margin-bottom:26px;}
+  .ep-badges span{
+    display:inline-flex;align-items:center;gap:7px;
+    background:none;border:none;border-radius:0;
+    padding:0;font-size:.8rem;font-weight:600;color:var(--grey);
+    box-shadow:none;
+  }
+  .ep-badges span:not(:last-child)::after{content:"·";margin-left:14px;color:var(--border);}
+  #openExaminerBtn{
+    font-size:1.02rem;padding:18px 40px;
+    animation:gatePulse 3s ease-in-out infinite;
+  }
+  @media(max-width:760px){
+    .examiner-promo{flex-direction:column;text-align:center;padding:38px 26px;gap:22px;}
+    .ep-badges{justify-content:center;}
+  }
+
+  /* ---------- EXAMINER WIZARD (fullscreen, multi-step) ---------- */
+  #examinerWizard{
+    position:fixed;inset:0;z-index:1600;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(201,162,39,.14), transparent 50%),
+      radial-gradient(circle at 85% 100%, rgba(11,110,79,.18), transparent 55%),
+      rgba(7,23,16,.95);
+    backdrop-filter:blur(14px);
+    display:none;align-items:flex-start;justify-content:center;
+    padding:5vh 20px 40px;overflow-y:auto;
+  }
+  #examinerWizard.open{display:flex;}
+  .wiz-shell{width:100%;max-width:900px;position:relative;}
+  .wiz-close{
+    position:fixed;top:22px;right:26px;z-index:2;border:none;cursor:pointer;
+    background:rgba(255,255,255,.1);color:#f3eeda;font-size:1.05rem;
+    width:44px;height:44px;border-radius:50%;transition:.25s;
+  }
+  .wiz-close:hover{background:rgba(179,38,30,.35);transform:rotate(90deg);}
+  .wiz-dots{display:flex;justify-content:center;gap:10px;margin-bottom:30px;}
+  .wiz-dots span{
+    width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);
+    transition:background .3s, transform .3s, box-shadow .3s;
+  }
+  .wiz-dots span.on{background:var(--gold);transform:scale(1.35);box-shadow:0 0 14px var(--gold-glow);}
+  .wiz-dots span.done{background:#3ddc9b;}
+  .wiz-step{display:none;}
+  .wiz-step.active{display:block;animation:wizIn .55s cubic-bezier(.2,.85,.25,1) both;}
+  @keyframes wizIn{from{opacity:0;transform:translateY(26px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .wiz-title{
+    text-align:center;color:#f7f3e6;font-size:clamp(1.35rem,3.2vw,2rem);font-weight:900;
+    letter-spacing:-.02em;margin:0 0 8px;
+  }
+  .wiz-sub{text-align:center;color:rgba(255,255,255,.62);font-size:.94rem;margin:0 0 34px;}
+
+  /* step: pick task */
+  .wiz-pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+  .wiz-pick-card{
+    cursor:pointer;border-radius:22px;padding:34px 28px;text-align:left;position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  }
+  .wiz-pick-card:hover{transform:translateY(-6px) scale(1.015);}
+  .wiz-pick-card.p1{background:linear-gradient(150deg,#0d5c42,var(--green-dark) 75%);box-shadow:0 26px 60px rgba(0,0,0,.4);}
+  .wiz-pick-card.p1:hover{box-shadow:0 34px 76px rgba(0,0,0,.5), 0 0 36px rgba(61,220,155,.18);}
+  .wiz-pick-card.p2{background:linear-gradient(150deg,#1a2233,#10141f 75%);box-shadow:0 26px 60px rgba(0,0,0,.4);}
+  .wiz-pick-card.p2:hover{box-shadow:0 34px 76px rgba(0,0,0,.5), 0 0 36px rgba(201,162,39,.16);}
+  .wiz-pick-card .icon{font-size:2.2rem;margin-bottom:14px;display:block;}
+  .wiz-pick-card h4{margin:0 0 8px;font-size:1.3rem;font-weight:900;color:#fff;}
+  .wiz-pick-card p{margin:0 0 18px;font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.72);}
+  .wiz-pick-card .go{
+    display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.86rem;
+    background:linear-gradient(120deg,var(--gold),#e6c65a);color:#221a03;border-radius:999px;padding:11px 20px;
+  }
+
+  /* step: form (light "paper" card floating on the dark wizard bg) */
+  .wiz-paper{
+    background:#fff;border-radius:24px;padding:34px 32px;box-shadow:0 30px 80px rgba(0,0,0,.45);
+    border:1px solid var(--border);
+  }
+  .wiz-field{margin-bottom:20px;}
+  .wiz-field label{
+    display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--grey);margin-bottom:8px;
+  }
+  .wiz-field textarea{
+    width:100%;min-height:92px;border-radius:14px;border:1.5px solid var(--border);
+    background:var(--bg-soft);color:var(--ink);padding:14px 16px;font-size:.92rem;line-height:1.6;
+    font-family:inherit;resize:vertical;transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .wiz-field textarea:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px var(--green-glow);}
+  .wiz-back-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .wiz-back-btn{
+    border:none;background:none;cursor:pointer;color:var(--grey);font-weight:700;font-size:.85rem;
+    display:inline-flex;align-items:center;gap:6px;padding:6px 4px;transition:color .2s;
+  }
+  .wiz-back-btn:hover{color:var(--green-dark);}
+  .wiz-task-chip{
+    display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:900;letter-spacing:.1em;
+    text-transform:uppercase;border-radius:999px;padding:6px 14px;
+    background:var(--gold-pale);color:var(--gold-dark);border:1px solid rgba(201,162,39,.4);
+  }
+  .wiz-chart-drop{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    text-align:center;cursor:pointer;overflow:hidden;border:2px dashed rgba(11,110,79,.4);border-radius:16px;
+    background:rgba(11,110,79,.035);padding:26px 18px;min-height:150px;
+    transition:border-color .3s, box-shadow .3s, transform .3s;
+  }
+  .wiz-chart-drop:hover{border-color:var(--green);}
+  .wiz-chart-drop.dragover{border-style:solid;border-color:var(--green);box-shadow:0 0 34px var(--green-glow);transform:scale(.98);}
+  .wiz-chart-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+  .wiz-chart-drop .thumb{max-height:120px;max-width:100%;border-radius:10px;display:none;box-shadow:var(--shadow-sm);}
+  .wiz-chart-drop.has-file .thumb{display:block;}
+  .wiz-chart-drop.has-file .placeholder{display:none;}
+  .wiz-essay-tabs{display:flex;gap:6px;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:14px;}
+  .wiz-essay-tab{
+    flex:1;border:none;cursor:pointer;border-radius:9px;padding:9px 10px;background:none;color:var(--grey);
+    font-size:.82rem;font-weight:800;transition:.3s cubic-bezier(.2,.85,.25,1);
+  }
+  .wiz-essay-tab[aria-selected="true"]{background:linear-gradient(120deg,var(--green-dark),var(--green));color:#fff;box-shadow:0 6px 16px var(--green-glow);}
+  .wiz-essay-panel[hidden]{display:none;}
+  .wiz-essay-drop{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    text-align:center;cursor:pointer;border:2px dashed rgba(11,110,79,.35);border-radius:14px;
+    background:rgba(11,110,79,.03);padding:22px 16px;min-height:100px;transition:.3s;font-size:.85rem;color:var(--ink-soft);
+  }
+  .wiz-essay-drop.dragover{border-style:solid;border-color:var(--green);box-shadow:0 0 30px var(--green-glow);}
+  .wiz-essay-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+  .wiz-file-note{font-size:.78rem;color:var(--green-dark);font-weight:700;margin-top:8px;display:none;}
+  .wiz-file-note.show{display:block;animation:floatIn .4s ease both;}
+  .wiz-word-count{color:var(--grey);font-size:.78rem;font-weight:600;text-align:right;margin-top:6px;}
+  .wiz-submit-row{display:flex;justify-content:flex-end;margin-top:6px;}
+  .wiz-err{color:var(--red);font-size:.83rem;font-weight:700;margin-top:12px;display:none;}
+  .wiz-err.show{display:block;animation:shake .4s ease;}
+
+  /* step: loading */
+  .wiz-loading{text-align:center;color:#f7f3e6;padding:60px 20px;}
+  .wiz-pen{
+    width:96px;height:96px;margin:0 auto 30px;border-radius:50%;position:relative;
+    display:flex;align-items:center;justify-content:center;font-size:2.6rem;
+    background:radial-gradient(circle, rgba(201,162,39,.22), transparent 70%);
+  }
+  .wiz-pen::before,.wiz-pen::after{
+    content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(201,162,39,.4);
+    animation:wizRing 2.2s ease-out infinite;
+  }
+  .wiz-pen::after{animation-delay:1.1s;}
+  @keyframes wizRing{
+    from{transform:scale(.6);opacity:1;}
+    to{transform:scale(1.7);opacity:0;}
+  }
+  .wiz-pen span{position:relative;z-index:1;display:inline-block;animation:wizPenWrite 1.4s ease-in-out infinite;}
+  @keyframes wizPenWrite{
+    0%,100%{transform:rotate(-8deg) translateY(0);}
+    50%{transform:rotate(8deg) translateY(-4px);}
+  }
+  .wiz-loading h4{font-size:1.2rem;font-weight:900;margin:0 0 10px;}
+  .wiz-loading-line{color:rgba(255,255,255,.7);font-size:.92rem;min-height:1.4em;}
+  .wiz-progressbar{
+    width:220px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);
+    margin:22px auto 0;overflow:hidden;
+  }
+  .wiz-progressbar span{
+    display:block;height:100%;width:40%;border-radius:4px;
+    background:linear-gradient(90deg,var(--green),var(--gold));
+    animation:wizBarSlide 1.6s ease-in-out infinite;
+  }
+  @keyframes wizBarSlide{
+    0%{transform:translateX(-100%);}
+    100%{transform:translateX(350%);}
+  }
+
+  /* step: result */
+  .wiz-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+  .wiz-result-head h3{margin:0;font-size:1.25rem;font-weight:900;}
+  .wiz-source-badge{
+    display:inline-block;vertical-align:middle;margin-left:8px;
+    font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    border-radius:999px;padding:4px 10px;
+  }
+  .wiz-source-badge.ai{background:var(--green-pale);color:var(--green-dark);border:1px solid rgba(11,110,79,.35);}
+  .wiz-source-badge.offline{background:var(--gold-pale);color:var(--gold-dark);border:1px solid rgba(201,162,39,.4);}
+  .wiz-restart{
+    border:none;cursor:pointer;background:var(--bg-soft);border:1px solid var(--border);color:var(--ink-soft);
+    font-weight:700;font-size:.82rem;border-radius:999px;padding:9px 16px;transition:.2s;
+  }
+  .wiz-restart:hover{border-color:var(--green);color:var(--green-dark);}
+  .wiz-sentbox{
+    margin-top:8px;max-height:340px;overflow-y:auto;display:grid;gap:8px;padding-right:6px;
+  }
+  .wiz-sentbox[hidden]{display:none;}
+  .wiz-sent{
+    background:var(--bg-soft);border:1px solid var(--border);border-left:3px solid var(--border);
+    border-radius:10px;padding:10px 13px;font-size:.83rem;line-height:1.55;
+  }
+  .wiz-sent .stext{color:var(--ink);font-style:italic;margin-bottom:5px;}
+  .wiz-sent .snote{color:var(--ink-soft);}
+  .wiz-error{text-align:center;color:#f7f3e6;padding:50px 20px;}
+  .wiz-error .icon{font-size:2.6rem;margin-bottom:14px;}
+  .wiz-error p{color:rgba(255,255,255,.72);max-width:460px;margin:0 auto 22px;line-height:1.6;}
+
+  /* respect users who prefer less motion */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+
+  @media(max-width:640px){
+    .hero{padding:64px 20px 50px;}
+    section{padding:50px 20px;}
+    .sec-title{font-size:1.55rem;}
+  }
+</style>
+<!-- Client-side essay file readers (no account, no API key, no server — these are
+     just plain JS libraries loaded from a CDN, the same way the Google Fonts above are). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body class="gated">
+
+<!-- ============ CINEMATIC INTRO GATE ============ -->
+<div id="introGate">
+  <span class="gate-spark" style="top:14%;left:12%;font-size:1.2rem;animation-duration:2.8s;">✦</span>
+  <span class="gate-spark" style="top:24%;right:14%;font-size:.9rem;animation-duration:3.6s;animation-delay:.6s;">✦</span>
+  <span class="gate-spark" style="bottom:22%;left:18%;font-size:1rem;animation-duration:3.1s;animation-delay:1.1s;">✦</span>
+  <span class="gate-spark" style="bottom:16%;right:20%;font-size:1.4rem;animation-duration:2.5s;animation-delay:.3s;">✦</span>
+  <span class="gate-spark" style="top:48%;left:6%;font-size:.8rem;animation-duration:4s;animation-delay:1.6s;">✦</span>
+  <span class="gate-spark" style="top:56%;right:7%;font-size:1.1rem;animation-duration:3.3s;animation-delay:.9s;">✦</span>
+  <div class="gate-inner">
+    <div class="gate-line1">Writing <span class="gold">7.0+</span></div>
+    <div class="gate-line2">is easy with <strong>IELTSF✦rge Academy</strong></div>
+    <button class="btn btn-gold" id="gateBtn">I am ready</button>
+    <br><button id="nopeBtn" type="button" aria-hidden="true" tabindex="-1">Not yet</button>
+  </div>
+</div>
+
+<div id="scrollProgress"></div>
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 3 L23.5 16.5 L37 20 L23.5 23.5 L20 37 L16.5 23.5 L3 20 L16.5 16.5 Z" fill="#0b6e4f"/>
+          <path d="M20 10 L21.8 17.2 L29 19 L21.8 20.8 L20 28 L18.2 20.8 L11 19 L18.2 17.2 Z" fill="#c9a227"/>
+        </svg>
+      </span>
+      <span class="word"><span class="shine">IELTS</span><b>F</b><span class="spark">✦</span><b>rge</b></span>
+      <span class="academy">Academy</span>
+    </a>
+    <div class="header-actions">
+      <div class="user-chip" id="userChip">
+        <span class="avatar" id="userAvatar">A</span>
+        <span id="userName">Student</span>
+        <button class="signout" id="signOutBtn" title="Sign out">Sign out</button>
+      </div>
+      <button class="btn btn-primary" id="signInBtn">Sign in</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="eyebrow">Free IELTS Writing Course</div>
+  <div class="scramble-stage" id="scrambleStage">
+    <button class="btn btn-gold" id="stageCta" aria-label="Start learning — assemble the headline">Start learning</button>
+    <h1 id="scrambleH1" aria-label="Forge your writing to Band 7 and beyond"></h1>
+  </div>
+  <p>Interactive Task 1 lessons — vocabulary, grammar, structure, and full band 9 models.</p>
+  <div class="cta-row">
+    <a class="btn btn-ghost" href="#library">Browse lessons</a>
+    <a class="btn btn-ghost" href="#diagnostic">Check my essay</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" data-count="7">0</div><div class="l">Interactive lessons</div></div>
+    <div class="stat"><div class="n" data-count="90" data-suffix="+">0<em>+</em></div><div class="l">Grammar structures</div></div>
+    <div class="stat"><div class="n" data-count="11">0</div><div class="l">Band 7.5–9 models</div></div>
+    <div class="stat"><div class="n">∞</div><div class="l">Lifetime access</div></div>
+  </div>
+</div>
+
+<!-- ============ AI EXAMINER PROMO ============ -->
+<section id="diagnostic" class="reveal">
+  <div class="sec-eyebrow">The Masterclass Workspace</div>
+  <h2 class="sec-title">The Writing Examiner</h2>
+  <p class="sec-desc">Scores your Task 1 or Task 2 essay against the four official band criteria, with sentence-by-sentence notes — free, no sign-up.</p>
+
+  <div class="examiner-promo reveal">
+    <div class="ep-icon" aria-hidden="true">✎</div>
+    <div class="ep-body">
+      <h3>Get your essay scored — free, for everyone.</h3>
+      <p>Tell the examiner the task type, add your question and answer, and get a diagnostic in seconds.</p>
+      <div class="ep-badges">
+        <span>Instant, no sign-up</span>
+        <span>All 4 official criteria</span>
+        <span>Sentence-by-sentence notes</span>
+        <span>Free Word report</span>
+      </div>
+      <button class="btn btn-gold" id="openExaminerBtn">Start my assessment</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section id="library" class="reveal">
+  <div class="sec-eyebrow">The Library · Writing Task 1</div>
+  <h2 class="sec-title">Five Interactive Textbooks</h2>
+  <p class="sec-desc">Flip-card vocabulary, strategy walkthroughs, instant quizzes, and an AI-style examiner for every lesson.</p>
+  <div class="lesson-grid">
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover day1">
+        <span class="day-pill">Day 1 · Change Graphs</span>
+        <span class="premium-ribbon">Free</span>
+        01
+      </div>
+      <div class="lesson-body">
+        <h3>Describing Changes in Graphs &amp; Charts</h3>
+        <p>Line, bar and pie charts that change over time — verbs of change, grouping strategies, and Band 9 models.</p>
+        <div class="lesson-tags">
+          <span>19 flip-cards</span><span>MCQ quiz</span><span>AI examiner</span><span>3 model answers</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/day1-change-graph.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover day2">
+        <span class="day-pill">Day 2 · Compare Graphs</span>
+        <span class="premium-ribbon">Free</span>
+        02
+      </div>
+      <div class="lesson-body">
+        <h3>Comparing Data in Tables &amp; Bar Charts</h3>
+        <p>Static, single-year data — comparison language, gap-fill structures, and two annotated Band 9 models.</p>
+        <div class="lesson-tags">
+          <span>25 flip-cards</span><span>Gap language</span><span>AI examiner</span><span>2 Band 9 models</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/day2-compare-graph.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover day3">
+        <span class="day-pill">Day 3 · Process Diagrams</span>
+        <span class="premium-ribbon">Free</span>
+        03
+      </div>
+      <div class="lesson-body">
+        <h3>Describing a Process in Task 1</h3>
+        <p>Industrial and natural processes — stage collocations, the passive toolkit, and two Band 9 models.</p>
+        <div class="lesson-tags">
+          <span>19 flip-cards</span><span>Passive toolkit</span><span>AI examiner</span><span>2 Band 9 models</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/day3-process.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover day4">
+        <span class="day-pill">Day 4 · Maps</span>
+        <span class="premium-ribbon">Free</span>
+        04
+      </div>
+      <div class="lesson-body">
+        <h3>Describing Maps: Changes Over Time</h3>
+        <p>Prepositions of place, transformation vocabulary, and two Band 9 models.</p>
+        <div class="lesson-tags">
+          <span>22 flip-cards</span><span>32 structures</span><span>AI examiner</span><span>2 Band 9 models</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/day4-maps.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover day5">
+        <span class="day-pill">Day 5 · Mixed Charts</span>
+        <span class="premium-ribbon">Free</span>
+        05
+      </div>
+      <div class="lesson-body">
+        <h3>Describing Mixed &amp; Double Charts</h3>
+        <p>Two visuals, one report — cross-chart language, combined overviews, and two Band 9 models.</p>
+        <div class="lesson-tags">
+          <span>18 flip-cards</span><span>Precision phrases</span><span>AI examiner</span><span>2 Band 9 models</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/day5-mixed-charts.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TASK 2 LIBRARY ============ -->
+<section id="task2" class="reveal">
+  <div class="sec-eyebrow">The Library · Writing Task 2</div>
+  <h2 class="sec-title">Task 2 — Essay Textbooks</h2>
+  <p class="sec-desc">The essay side of the exam, same interactive treatment. More lesson types are on the way.</p>
+  <div class="lesson-grid">
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover t2a">
+        <span class="day-pill">Task 2 · Opinion Essays</span>
+        <span class="premium-ribbon">Free</span>
+        06
+      </div>
+      <div class="lesson-body">
+        <h3>Agree or Disagree Mastery</h3>
+        <p>Position-taking strategies, opinion language, and concession structures, scored by the AI examiner.</p>
+        <div class="lesson-tags">
+          <span>21 flip-cards</span><span>4 strategies</span><span>MCQ quiz</span><span>AI examiner</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/task2-agree-disagree.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-card reveal">
+      <div class="lesson-cover t2b">
+        <span class="day-pill">Task 2 · Development Essays</span>
+        <span class="premium-ribbon">Free</span>
+        07
+      </div>
+      <div class="lesson-body">
+        <h3>Positive or Negative Development Mastery</h3>
+        <p>Evaluation language and hedged judgements, scored by the AI examiner.</p>
+        <div class="lesson-tags">
+          <span>20 flip-cards</span><span>4 strategies</span><span>MCQ quiz</span><span>AI examiner</span>
+        </div>
+        <div class="lesson-foot">
+          <div class="price">Free<small>no payment needed</small></div>
+          <a class="lock-btn unlocked" href="lessons/task2-positive-negative.html" target="_blank">Open lesson</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="reveal">
+  <div class="sec-eyebrow">How It Works</div>
+  <h2 class="sec-title">Start in 4 Steps</h2>
+  <p class="sec-desc">Everything is free, forever. No payments, no codes.</p>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4>Sign in</h4><p>Create a free account with your name and email.</p></div>
+    <div class="step"><div class="n">02</div><h4>Open a lesson</h4><p>Every textbook is open to everyone — flip cards, quizzes, everything.</p></div>
+    <div class="step"><div class="n">03</div><h4>Write &amp; get scored</h4><p>Use the built-in examiner to score your writing against official band descriptors.</p></div>
+    <div class="step"><div class="n">04</div><h4>Learn anytime</h4><p>Your access never expires, and new lessons are on the way.</p></div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="reveal" id="pricing">
+  <div class="sec-eyebrow">Pricing</div>
+  <h2 class="sec-title">Free. Everything. Forever.</h2>
+  <p class="sec-desc">No subscriptions, no payments, no hidden fees.</p>
+  <div class="price-wrap">
+    <div class="price-card">
+      <h3>IELTSForge Academy</h3>
+      <div class="amount">Free</div>
+      <div class="per">for every student · lifetime access</div>
+      <ul>
+        <li>All seven interactive lesson textbooks</li>
+        <li>AI-style examiner scored on official band descriptors</li>
+        <li>140+ flip-card vocabulary items &amp; 90+ grammar structures</li>
+        <li>11 full model answers, including annotated Band 9s</li>
+        <li>All future lessons and updates included</li>
+      </ul>
+      <a class="btn btn-gold" style="width:100%;" href="#library">Start learning now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-links">
+    <a class="tg-pill" href="https://t.me/ieltsforge_uz" target="_blank" rel="noopener">@ieltsforge_uz</a>
+    <a class="tg-pill" href="https://t.me/akbarshokh_blogs" target="_blank" rel="noopener">@akbarshokh_blogs</a>
+    <a class="tg-pill" href="https://t.me/nishonovsblog" target="_blank" rel="noopener">@nishonovsblog</a>
+  </div>
+  <p>© IELTSForge Academy. All rights reserved.</p>
+</footer>
+
+<!-- ============ SIGN-IN MODAL ============ -->
+<div class="modal-backdrop" id="signInModal">
+  <div class="modal">
+    <button class="close-x" data-close>✕</button>
+    <h3>Welcome to IELTSForge</h3>
+    <p class="sub">Sign in to access your lessons. New here? This form creates your account too.</p>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" id="inName" placeholder="e.g. Akbarshokh Olimjonov" autocomplete="name">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="inEmail" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="inPass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" id="doSignIn">Sign in →</button>
+    <div class="err-msg" id="signInErr">Please fill in your name and a valid email.</div>
+  </div>
+</div>
+
+<!-- ============ START-LEARNING CHOOSER ============ -->
+<div id="chooser">
+  <button class="chooser-close" id="chooserClose">✕</button>
+  <div class="chooser-inner">
+    <h2 class="chooser-title">Which skill are we <em>forging</em> today?</h2>
+    <div class="choose-grid">
+      <div class="choose-panel panel-t1" id="panelTask1">
+        <span class="panel-tag">Academic Writing</span>
+        <h3>Task 1</h3>
+        <p>Five interactive lesson textbooks: change graphs, compare tables, processes, maps, and mixed charts.</p>
+        <span class="go">Enter the library →</span>
+      </div>
+      <div class="choose-panel panel-t2" id="panelTask2" style="cursor:pointer;">
+        <span class="panel-tag">Academic Writing</span>
+        <h3>Task 2</h3>
+        <p>Two interactive essay textbooks are live: Agree/Disagree and Positive/Negative Development.</p>
+        <span class="go" style="display:inline-flex;align-items:center;gap:8px;background:var(--green-dark);color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;padding:12px 24px;">Enter Task 2 →</span>
+        <span class="coming-soon" style="margin-left:10px;font-size:.72rem;padding:9px 14px;">More coming soon</span>
+      </div>
+    </div>
+    <div class="chooser-links">
+      <a class="tg-pill tg-left" href="https://t.me/akbarshokh_blogs" target="_blank" rel="noopener">@akbarshokh_blogs</a>
+      <a class="tg-pill tg-main" href="https://t.me/ieltsforge_uz" target="_blank" rel="noopener">@ieltsforge_uz</a>
+      <a class="tg-pill tg-right" href="https://t.me/nishonovsblog" target="_blank" rel="noopener">@nishonovsblog</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AI EXAMINER WIZARD ============ -->
+<div id="examinerWizard" aria-hidden="true">
+  <button class="wiz-close" id="wizClose" aria-label="Close">✕</button>
+  <div class="wiz-shell">
+    <div class="wiz-dots" id="wizDots">
+      <span data-dot="pick"></span><span data-dot="form"></span><span data-dot="loading"></span><span data-dot="result"></span>
+    </div>
+
+    <!-- STEP 1: pick Task 1 or Task 2 -->
+    <div class="wiz-step" data-step="pick">
+      <h2 class="wiz-title">Which task are we assessing today?</h2>
+      <p class="wiz-sub">Pick the type of essay you're submitting — the form on the next step adjusts to match. Free either way — the result tells you if it came from the AI backend or the offline estimate.</p>
+      <div class="wiz-pick-grid">
+        <div class="wiz-pick-card p1" id="wizPickT1">
+          <span class="icon">📊</span>
+          <h4>Task 1</h4>
+          <p>A report describing a chart, graph, table, process or map. You'll attach the image plus the question and your answer.</p>
+          <span class="go">Assess Task 1 →</span>
+        </div>
+        <div class="wiz-pick-card p2" id="wizPickT2">
+          <span class="icon">🧠</span>
+          <h4>Task 2</h4>
+          <p>A discursive essay responding to a topic question. You'll give the topic/question plus your answer.</p>
+          <span class="go">Assess Task 2 →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: the form (content swapped by JS depending on task) -->
+    <div class="wiz-step" data-step="form">
+      <div class="wiz-paper">
+        <div class="wiz-back-row">
+          <button class="wiz-back-btn" id="wizBackToPick">← Change task</button>
+          <span class="wiz-task-chip" id="wizTaskChip">Task 1</span>
+        </div>
+
+        <div class="wiz-field" id="wizChartField">
+          <label for="wizChartInput">🖼️ Task 1 chart / graph / map image</label>
+          <label class="wiz-chart-drop" id="wizChartDrop" for="wizChartInput">
+            <img class="thumb" id="wizChartThumb" alt="Uploaded chart preview">
+            <span class="placeholder">
+              <span style="font-size:1.6rem;display:block;margin-bottom:4px;">📎</span>
+              Drag &amp; drop the chart image here, or click to browse
+            </span>
+            <input type="file" id="wizChartInput" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <span class="hint" style="display:block;margin-top:8px;color:var(--grey-soft);font-size:.76rem;">Kept with your report for your own records. This runs offline, so the image itself isn't "read" — Task Achievement is scored from your written description.</span>
+        </div>
+
+        <div class="wiz-field">
+          <label id="wizQuestionLabel" for="wizQuestion">✍️ Task 1 question / prompt</label>
+          <textarea id="wizQuestion" placeholder="Paste the exact question you were given, e.g. “The chart below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011. Summarise the information…”"></textarea>
+        </div>
+
+        <div class="wiz-field">
+          <label>📥 Your answer</label>
+          <div class="wiz-essay-tabs" role="tablist" aria-label="Essay input method">
+            <button class="wiz-essay-tab" id="wizTabUpload" role="tab" aria-selected="true">📄 Upload file</button>
+            <button class="wiz-essay-tab" id="wizTabType" role="tab" aria-selected="false">⌨️ Type live</button>
+          </div>
+          <div class="wiz-essay-panel" id="wizPanelUpload">
+            <label class="wiz-essay-drop" id="wizEssayDrop" for="wizEssayFileInput">
+              📝 Drag &amp; drop your essay — TXT, DOCX, or PDF
+              <input type="file" id="wizEssayFileInput" accept=".pdf,.docx,.txt">
+            </label>
+            <span class="wiz-file-note" id="wizFileNote"></span>
+          </div>
+          <div class="wiz-essay-panel" id="wizPanelType" hidden>
+            <textarea id="wizEssayText" style="min-height:180px;" placeholder="Write or paste your essay here…"></textarea>
+            <div class="wiz-word-count" id="wizWordCount">0 words</div>
+          </div>
+        </div>
+
+        <div class="wiz-err" id="wizErr"></div>
+        <div class="wiz-submit-row">
+          <button class="btn btn-primary" id="wizSubmit">🔍 Assess my writing</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: loading -->
+    <div class="wiz-step" data-step="loading">
+      <div class="wiz-loading">
+        <div class="wiz-pen"><span>✍️</span></div>
+        <h4>The examiner is reading your work…</h4>
+        <div class="wiz-loading-line" id="wizLoadingLine">Checking task achievement…</div>
+        <div class="wiz-progressbar"><span></span></div>
+      </div>
+    </div>
+
+    <!-- STEP 4: result -->
+    <div class="wiz-step" data-step="result">
+      <div class="wiz-paper">
+        <div class="wiz-result-head">
+          <h3>🎓 Your Examiner Diagnostic <span class="wiz-source-badge" id="wizSourceBadge"></span></h3>
+          <button class="wiz-restart" id="wizRestart">🔁 Assess another essay</button>
+        </div>
+        <div class="score-hero">
+          <div class="score-ring" aria-hidden="true">
+            <svg width="112" height="112" viewBox="0 0 112 112">
+              <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0b6e4f"/><stop offset="100%" stop-color="#c9a227"/>
+              </linearGradient></defs>
+              <circle class="track" cx="56" cy="56" r="48" fill="none" stroke-width="9"/>
+              <circle class="fill" id="wizRingFill" cx="56" cy="56" r="48" fill="none" stroke-width="9" stroke-dasharray="301.6" stroke-dashoffset="301.6"/>
+            </svg>
+            <div class="score-num"><span id="wizScoreNum">–</span><small>Overall</small></div>
+          </div>
+          <div class="score-meta">
+            <div class="headline" id="wizHeadline">—</div>
+            <div class="note" id="wizNote">—</div>
+          </div>
+        </div>
+        <div class="dacc" id="wizCritAcc"></div>
+
+        <button class="wiz-back-btn" id="wizToggleSentences" style="margin-top:16px;">📝 Show sentence-by-sentence feedback ▾</button>
+        <div class="wiz-sentbox" id="wizSentBox" hidden></div>
+
+        <div class="doc-offer" id="wizDocOffer" style="margin-top:18px;">
+          <h4>🎁 Would you like your free detailed report?</h4>
+          <p>The full breakdown — all four criteria, word-choice &amp; grammar notes, plus <b>sentence-by-sentence feedback</b> — as a Word document you can keep. Completely free.</p>
+          <div class="row">
+            <button class="btn btn-primary" id="wizDocYes" style="padding:11px 22px;font-size:.85rem;">📄 Yes — download my report</button>
+            <button class="btn btn-ghost" id="wizDocNo" style="padding:10px 20px;font-size:.83rem;">Maybe later</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: error -->
+    <div class="wiz-step" data-step="error">
+      <div class="wiz-error">
+        <div class="icon">😕</div>
+        <h4 style="font-size:1.15rem;font-weight:900;margin:0 0 8px;" id="wizErrTitle">Something went wrong</h4>
+        <p id="wizErrMsg">The examiner service didn't respond. Please try again in a moment.</p>
+        <button class="btn btn-gold" id="wizRetry">↻ Try again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================
+   IELTSForge Academy — front-end logic
+   NOTE: this is a static-site implementation. The whole site is
+   free for every user — sign-in is a light personalisation step
+   handled in the browser; no payments, no activation codes.
+   ===================================================== */
+
+/* ---- safe storage (works even where localStorage is blocked) ---- */
+var mem = {};
+function put(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+function get(k){ try{ var v = localStorage.getItem(k); if(v!==null) return v; }catch(e){} return (k in mem) ? mem[k] : null; }
+function del(k){ try{ localStorage.removeItem(k); }catch(e){} delete mem[k]; }
+
+/* ---- elements ---- */
+var body = document.body;
+var signInModal = document.getElementById('signInModal');
+var toast = document.getElementById('toast');
+
+function openModal(m){ m.classList.add('open'); }
+function closeModal(m){ m.classList.remove('open'); }
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+}
+
+/* ---- session restore ---- */
+function applyUser(){
+  var name = get('forge_user_name');
+  if(name){
+    body.classList.add('signed-in');
+    document.getElementById('userName').textContent = name.split(' ')[0];
+    document.getElementById('userAvatar').textContent = name.trim().charAt(0).toUpperCase();
+  } else {
+    body.classList.remove('signed-in');
+  }
+}
+applyUser();
+
+
+/* ---- sign in ---- */
+document.getElementById('signInBtn').addEventListener('click', function(){ openModal(signInModal); });
+var chooser = document.getElementById('chooser');
+function openChooser(){
+  chooser.classList.remove('open');
+  void chooser.offsetWidth; /* restart the entrance animations on every open */
+  chooser.classList.add('open');
+  body.style.overflow = 'hidden';
+}
+function closeChooser(){
+  chooser.classList.remove('open');
+  body.style.overflow = '';
+}
+var heroCta = document.getElementById('heroCta');
+if(heroCta) heroCta.addEventListener('click', openChooser);
+document.getElementById('chooserClose').addEventListener('click', closeChooser);
+chooser.addEventListener('click', function(e){ if(e.target === chooser) closeChooser(); });
+document.getElementById('panelTask1').addEventListener('click', function(){
+  closeChooser();
+  setTimeout(function(){ document.getElementById('library').scrollIntoView({behavior:'smooth'}); }, 250);
+});
+document.getElementById('panelTask2').addEventListener('click', function(){
+  closeChooser();
+  setTimeout(function(){ document.getElementById('task2').scrollIntoView({behavior:'smooth'}); }, 250);
+});
+document.getElementById('doSignIn').addEventListener('click', function(){
+  var name = document.getElementById('inName').value.trim();
+  var email = document.getElementById('inEmail').value.trim();
+  var err = document.getElementById('signInErr');
+  err.classList.remove('show');
+  if(!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    void err.offsetWidth; /* restart shake animation */
+    err.classList.add('show');
+    return;
+  }
+  put('forge_user_name', name);
+  put('forge_user_email', email);
+  applyUser();
+  closeModal(signInModal);
+  confettiBurst();
+  showToast('👋 Welcome, ' + name.split(' ')[0] + '! Both lessons are free — dive in below.');
+  setTimeout(function(){ document.getElementById('library').scrollIntoView({behavior:'smooth'}); }, 700);
+});
+document.getElementById('signOutBtn').addEventListener('click', function(){
+  del('forge_user_name'); del('forge_user_email');
+  applyUser();
+  showToast('👋 Signed out. See you soon — the lessons stay free!');
+});
+
+/* ---- modal close handlers ---- */
+document.querySelectorAll('[data-close]').forEach(function(x){
+  x.addEventListener('click', function(){ closeModal(x.closest('.modal-backdrop')); });
+});
+[signInModal].forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target === m) closeModal(m); });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ closeModal(signInModal); closeChooser(); }
+});
+
+/* ---- scroll reveal (staggered: siblings cascade in one after another) ---- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+document.querySelectorAll('.lesson-grid .lesson-card, .steps .step').forEach(function(el, i){
+  el.classList.add('reveal');
+  el.style.transitionDelay = (i % 4) * 0.12 + 's';
+  io.observe(el);
+});
+
+/* =====================================================
+   MOTION LAYER — every action answers with movement
+   ===================================================== */
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- cinematic intro gate ---- */
+document.getElementById('gateBtn').addEventListener('click', function(){
+  var gate = document.getElementById('introGate');
+  gate.classList.add('lift');
+  body.classList.remove('gated');
+  body.classList.add('rise');
+  setTimeout(function(){ gate.remove(); }, 1300);
+});
+
+/* ---- click ripple on every button ---- */
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.btn, .lock-btn, .small-btn, .vtab, .opt-btn');
+  if(!btn || reduceMotion) return;
+  var rect = btn.getBoundingClientRect();
+  var d = Math.max(rect.width, rect.height);
+  var r = document.createElement('span');
+  r.className = 'ripple';
+  r.style.width = r.style.height = d + 'px';
+  r.style.left = (e.clientX - rect.left - d/2) + 'px';
+  r.style.top = (e.clientY - rect.top - d/2) + 'px';
+  btn.appendChild(r);
+  setTimeout(function(){ r.remove(); }, 650);
+}, true);
+
+/* ---- scroll progress bar + compact header ---- */
+var progressEl = document.getElementById('scrollProgress');
+var headerEl = document.querySelector('header');
+var auroraEl = document.querySelector('.aurora');
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progressEl.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  headerEl.classList.toggle('compact', h.scrollTop > 40);
+  if(auroraEl) auroraEl.style.transform = 'translateY(' + (h.scrollTop * 0.08) + 'px)';
+}, {passive:true});
+
+/* ---- hero stats count up when they enter the viewport ---- */
+var statIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var el = e.target;
+    statIO.unobserve(el);
+    var target = parseInt(el.dataset.count, 10);
+    var suffix = el.dataset.suffix || '';
+    if(reduceMotion){ el.innerHTML = target + (suffix ? '<em>' + suffix + '</em>' : ''); return; }
+    var start = null, dur = 1100;
+    function tick(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.innerHTML = Math.round(eased * target) + (suffix ? '<em>' + suffix + '</em>' : '');
+      if(p < 1){ requestAnimationFrame(tick); }
+      else { el.classList.add('landed'); }
+    }
+    requestAnimationFrame(tick);
+  });
+}, {threshold:.6});
+document.querySelectorAll('.stat .n[data-count]').forEach(function(el){ statIO.observe(el); });
+
+/* ---- 3D tilt on lesson cards ---- */
+if(!reduceMotion){
+  document.querySelectorAll('.lesson-card').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - .5) * -7;
+      var ry = ((e.clientX - r.left) / r.width - .5) * 7;
+      card.style.transition = 'transform .08s linear, box-shadow .3s';
+      card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px)';
+    });
+    card.addEventListener('mouseleave', function(){
+      card.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s';
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ---- confetti burst on premium unlock ---- */
+var CONFETTI_COLORS = ['#0b6e4f','#c9a227','#e6c65a','#053d2c','#f6efd8','#1d8a66'];
+function confettiBurst(){
+  if(reduceMotion) return;
+  for(var i = 0; i < 90; i++){
+    var c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (10 + Math.random() * 8) + 'px';
+    c.style.animationDuration = (1.6 + Math.random() * 2.2) + 's';
+    c.style.animationDelay = (Math.random() * .8) + 's';
+    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    document.body.appendChild(c);
+    (function(node){ setTimeout(function(){ node.remove(); }, 5200); })(c);
+  }
+}
+
+/* =====================================================
+   MICRO COMETS — tiny background shooting stars
+   ===================================================== */
+if(!reduceMotion){
+  var COMET_COLORS = [
+    {core:'rgba(11,110,79,1)',  glow:'rgba(11,110,79,.75)'},   /* emerald */
+    {core:'rgba(201,162,39,1)', glow:'rgba(201,162,39,.80)'},  /* gold */
+    {core:'rgba(15,138,99,1)',  glow:'rgba(15,138,99,.70)'}    /* jade */
+  ];
+  var cometFlying = false;
+  function launchComet(){
+    if(cometFlying) return;           /* strictly ONE comet in the sky at a time */
+    cometFlying = true;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    /* random start point → random end point, anywhere on screen */
+    var x1, y1, x2, y2, tries = 0;
+    do{
+      x1 = Math.random() * vw;  y1 = Math.random() * vh;
+      x2 = Math.random() * vw;  y2 = Math.random() * vh;
+      tries++;
+    } while(tries < 20 && Math.hypot(x2 - x1, y2 - y1) < Math.hypot(vw, vh) * 0.45); /* long, dramatic flights only */
+    var col = COMET_COLORS[Math.floor(Math.random() * COMET_COLORS.length)];
+    var cm = document.createElement('div');
+    cm.className = 'comet';
+    cm.style.left = x1 + 'px';
+    cm.style.top  = y1 + 'px';
+    cm.style.setProperty('--core', col.core);
+    cm.style.setProperty('--glow', col.glow);
+    cm.style.setProperty('--size', (5 + Math.random() * 3).toFixed(1) + 'px');
+    /* tail trails behind, opposite to the flight direction */
+    var deg = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    cm.style.setProperty('--angle', (deg + 180) + 'deg');
+    document.body.appendChild(cm);
+    /* FAST flight: 0.6–1.1s across the screen */
+    var anim = cm.animate([
+      { transform:'translate(0,0)',                                opacity:0 },
+      { transform:'translate(' + (x2-x1)*0.08 + 'px,' + (y2-y1)*0.08 + 'px)', opacity:1, offset:.08 },
+      { transform:'translate(' + (x2-x1)*0.85 + 'px,' + (y2-y1)*0.85 + 'px)', opacity:.9, offset:.85 },
+      { transform:'translate(' + (x2-x1) + 'px,' + (y2-y1) + 'px)', opacity:0 }
+    ], { duration: 600 + Math.random() * 500, easing:'cubic-bezier(.2,.6,.4,1)' });
+    anim.onfinish = function(){
+      cm.remove();
+      cometFlying = false;
+      /* next comet appears after a random pause, from a brand-new random route */
+      setTimeout(launchComet, 900 + Math.random() * 2600);
+    };
+  }
+  setTimeout(launchComet, 1200);
+}
+
+/* =====================================================
+   RUNAWAY "I AM NOT READY" BUTTON — cannot be clicked
+   ===================================================== */
+(function(){
+  var nope = document.getElementById('nopeBtn');
+  if(!nope) return;
+  var dodges = 0;
+  var LABELS = ['😅 I am not ready','😳 Are you sure?','🏃 Catch me first!','😤 You ARE ready.','⚒️ Just click the gold one!'];
+  function teleport(){
+    /* jump to a completely random spot anywhere on the screen */
+    var r = nope.getBoundingClientRect();
+    nope.style.position = 'fixed';
+    nope.style.margin = '0';
+    nope.style.zIndex = '2001';
+    var pad = 24;
+    var maxLeft = window.innerWidth  - r.width  - pad;
+    var maxTop  = window.innerHeight - r.height - pad;
+    var newLeft, newTop, tries = 0;
+    do{
+      newLeft = pad + Math.random() * Math.max(1, maxLeft - pad);
+      newTop  = pad + Math.random() * Math.max(1, maxTop - pad);
+      tries++;
+    } while(tries < 12 && Math.hypot(newLeft - r.left, newTop - r.top) < 220); /* always jump far away */
+    nope.style.left = newLeft + 'px';
+    nope.style.top  = newTop + 'px';
+    dodges++;
+    nope.textContent = LABELS[Math.min(LABELS.length - 1, Math.floor(dodges / 2))];
+  }
+  document.getElementById('introGate').addEventListener('mousemove', function(e){
+    var r = nope.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if(Math.hypot(e.clientX - cx, e.clientY - cy) < 120) teleport();
+  });
+  ['pointerdown','click','touchstart'].forEach(function(ev){
+    nope.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); teleport(); });
+  });
+})();
+
+/* =====================================================
+   OFFLINE BAND-DESCRIPTOR ENGINE — no API, no account, no
+   server. Pure pattern-matching JS that runs in the browser.
+   Separate rule sets for Task 1 (report) and Task 2 (essay).
+   ===================================================== */
+var WORD_CHOICE = [
+  ['a lot of','a substantial proportion of'],['lots of','numerous'],['went up','rose / climbed'],
+  ['went down','fell / declined'],['got bigger','increased'],['got smaller','decreased'],
+  ['huge','substantial / considerable'],['big','considerable / significant'],['good','favourable / strong'],
+  ['bad','poor / unfavourable'],['things','features / factors'],['stuff','items'],['kids','children'],
+  ['a bit','slightly / marginally'],['nowadays','in recent years'],['more and more','an increasing number of'],
+  ['amount of people','number of people'],['really','considerably / markedly']
+];
+var GRAMMAR_TRAPS = [
+  [/\b(a)\s+(increase|overview|hour|area|oven|anomaly|exception|upward)\b/gi, 'Article error: use "an" before a vowel sound (e.g. "an increase").'],
+  [/\binformations\b/gi, '"Information" is uncountable — never "informations".'],
+  [/\badvices\b/gi, '"Advice" is uncountable — never "advices".'],
+  [/\bequipments\b/gi, '"Equipment" is uncountable — never "equipments".'],
+  [/\bpeoples\b/gi, '"People" is already plural — "peoples" means ethnic groups.'],
+  [/\bmore\s+(better|easier|higher|lower|bigger|smaller|worse|greater)\b/gi, 'Double comparative: say "better", not "more better".'],
+  [/\bdifferent than\b/gi, 'In academic writing prefer "different from".'],
+  [/\bthe number of \w+ are\b/gi, '"The number of …" takes a singular verb: "the number of cars IS".'],
+  [/\b(they|we|you)\s+was\b|\b(he|she|it)\s+were\b|\b(figures|numbers|stages)\s+was\b/gi, 'Subject–verb agreement issue.']
+];
+var DIAG_ADV = [
+  [/\b(was|were|is|are|has been|have been|had been)\s+\w+(ed|en|ilt)\b/i,'passive voice'],
+  [/\bhaving been\s+\w+|\bhaving\s+\w+(ed|en)\b/i,'participial clause (Having …)'],
+  [/\b(after|before) being\s+\w+/i,'after/before being + V3'],
+  [/\bnot only\b/i,'Not only … but also'],
+  [/\bit (was|is)\b[^.]{3,60}\bthat\b/i,'cleft sentence'],
+  [/\bdespite\b|\balthough\b/i,'concessive clause'],
+  [/,\s*(which|where)\b/i,'non-defining relative clause'],
+  [/\bwhile\b|\bwhereas\b/i,'while / whereas contrast clause'],
+  [/\bin order to\b|\bso that\b/i,'purpose clause']
+];
+var DIAG_LINKING = ['overall','however','while','whereas','in contrast','by contrast','similarly','likewise','meanwhile','furthermore','moreover','in addition','notably','subsequently','following this','after which','turning to','with regard to','in terms of','as a result','consequently','finally','initially','then','on the other hand','on balance','all things considered','first and foremost','above all','firstly','secondly','in my opinion','to conclude'];
+/* Task 1 (report) specific vocabulary */
+var T1_CHART_VERBS = ['shows','compares','illustrates','presents','depicts','outlines','details','demonstrates','breaks down'];
+var T1_OVERVIEW_MARKERS = ['overall','in general','taken together','it is evident','the process consists'];
+var T1_TOPIC_VERBS = ['increase','increased','rise','rose','risen','grew','climbed','surged','soared','declined','dropped','dipped','fell','plunged','plummeted','fluctuated','exceeded','surpassed','outstripped','dwarfed','trailed','mirrored','diverged','dominated','accounted','recorded','posted','registered','extracted','harvested','crushed','refined','filtered','converted','packaged','transported','demolished','constructed','redeveloped','replaced','relocated','eclipsed','lagged','stood','remained'];
+var T1_TOPIC_PHRASES = ['lag behind','gave way to','make way for','stark contrast','on a par with','a fraction of','more than double','remained stable','levelled off','once stood'];
+var T1_BONUS = ['gap of','percentage points','respectively','respective figures','approximately','roughly','just over','just under','a mere','by means of','in order to','at a temperature of','adjacent to','flanked','virtually identical','considerably'];
+/* Task 2 (essay) specific vocabulary */
+var T2_OPINION_MARKERS = ['in my opinion','i believe','i think','personally','from my point of view','i would argue','i agree','i disagree','in my view','my own view'];
+var T2_CONCLUSION_MARKERS = ['in conclusion','to conclude','to sum up','in summary','on balance','all things considered'];
+var T2_EXAMPLE_MARKERS = ['for example','for instance','such as','e.g.','a good example','a case in point'];
+var T2_BOTHSIDES_MARKERS = ['on the other hand','on the one hand','while some','whereas others','however, others','conversely'];
+var T2_BONUS = ['it could be argued that','a compelling case can be made','a strong argument can be made','far outweigh','outweigh the','give rise to','contribute to','have a detrimental effect','have a positive impact','play a pivotal role','play a crucial role','a double-edged sword'];
+var DIAG_HINTS = {
+  task:{6:'Band 6 needs key features adequately highlighted and a relevant overview attempted, with information supported by figures/data.',7:'Band 7 needs a clear overview where the data are appropriately categorised and main trends or differences are clearly identified.',8:'Band 8 needs key features to be skilfully selected and clearly presented, highlighted and illustrated, with only occasional omissions.',9:'Band 9 needs all requirements of the task fully and appropriately satisfied.'},
+  coherence:{6:'Band 6 needs information generally arranged coherently with a clear overall progression.',7:'Band 7 needs logically organised information with clear progression and a flexible range of cohesive devices.',8:'Band 8 needs information logically sequenced with cohesion well managed.',9:'Band 9 needs the message to be followed effortlessly.'},
+  lexical:{6:'Band 6 needs a generally adequate and appropriate resource, with meaning clear despite a restricted range.',7:'Band 7 needs a sufficient resource for flexibility and precision, with some less common items.',8:'Band 8 needs a wide resource fluently and flexibly used, with skilful use of uncommon items.',9:'Band 9 needs full flexibility and precise, sophisticated control.'},
+  grammar:{6:'Band 6 needs a mix of simple and complex sentence forms with errors that rarely impede communication.',7:'Band 7 needs a variety of complex structures with frequent error-free sentences.',8:'Band 8 needs a wide range of structures used flexibly, with most sentences error-free.',9:'Band 9 needs full flexibility and control of a wide range of structures.'}
+};
+function diagWhole(v){ return Math.max(4, Math.min(9, Math.round(v))); }
+function diagRound(avg){
+  var sc = Math.round(avg * 4), wh = Math.floor(sc / 4), rem = sc % 4;
+  return rem === 0 ? wh : (rem === 3 ? wh + 1 : wh + 0.5);
+}
+function wordsOf(s){ return (s || '').trim().split(/\s+/).filter(Boolean); }
+
+function sharedSignals(raw, sentences){
+  var lower = raw.toLowerCase();
+  var wordIssues = [];
+  WORD_CHOICE.forEach(function(pair){
+    if(new RegExp('\\b' + pair[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b','i').test(lower)) wordIssues.push({found:pair[0], suggest:pair[1]});
+  });
+  var grammarIssues = [];
+  GRAMMAR_TRAPS.forEach(function(t){
+    t[0].lastIndex = 0;
+    var m = raw.match(t[0]);
+    if(m) grammarIssues.push({found:m[0], note:t[1]});
+  });
+  var lowerStarts = sentences.filter(function(x){ return /^[a-z]/.test(x.trim()); }).length;
+  if(lowerStarts) grammarIssues.push({found:lowerStarts + ' sentence(s)', note:'Sentences must start with a capital letter.'});
+  var dbl = raw.match(/\b(\w+)\s+\1\b/i);
+  if(dbl) grammarIssues.push({found:dbl[0], note:'Repeated word — likely a typo.'});
+  if(!/[.!?]\s*$/.test(raw.trim())) grammarIssues.push({found:'ending', note:'The response does not end with proper punctuation.'});
+  var links = DIAG_LINKING.filter(function(w){ return lower.includes(w); });
+  var adv = [];
+  DIAG_ADV.forEach(function(chk){ if(chk[0].test(raw)) adv.push(chk[1]); });
+  return { lower:lower, wordIssues:wordIssues, grammarIssues:grammarIssues, links:links, adv:adv };
+}
+
+function sentenceFeedback(sentences){
+  return sentences.map(function(sent, i){
+    var notes = [];
+    var sw = wordsOf(sent).length;
+    var sl = sent.toLowerCase();
+    if(/^[a-z]/.test(sent.trim())) notes.push('❌ Should start with a capital letter.');
+    WORD_CHOICE.forEach(function(pair){
+      if(notes.length < 3 && new RegExp('\\b' + pair[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b','i').test(sl))
+        notes.push('⚠️ Word choice: "' + pair[0] + '" → "' + pair[1] + '".');
+    });
+    GRAMMAR_TRAPS.forEach(function(t){
+      t[0].lastIndex = 0;
+      if(notes.length < 3 && t[0].test(sent)) notes.push('❌ ' + t[1]);
+    });
+    if(notes.length < 3 && sw > 35) notes.push('⚠️ Very long (' + sw + ' words) — consider splitting into two sentences.');
+    if(notes.length < 3 && sw < 6 && i < sentences.length - 1) notes.push('⚠️ Very short — consider combining with a linking device.');
+    if(!notes.length){
+      var pos = [];
+      DIAG_LINKING.some(function(w){ if(sl.includes(w)){ pos.push('cohesive device "' + w + '"'); return true; } return false; });
+      DIAG_ADV.some(function(chk){ if(chk[0].test(sent)){ pos.push(chk[1]); return true; } return false; });
+      notes.push(pos.length ? '✅ Strong sentence — ' + pos.join(' + ') + '.' : '✅ Clean sentence.');
+    }
+    return {text:sent, notes:notes};
+  });
+}
+
+function finalizeBands(s, fb, wc, hasChart, task){
+  var bands = {task:diagWhole(s.task), coherence:diagWhole(s.coherence), lexical:diagWhole(s.lexical), grammar:diagWhole(s.grammar)};
+  var overall = diagRound((bands.task + bands.coherence + bands.lexical + bands.grammar) / 4);
+  [['task','Task Achievement'],['coherence','Coherence & Cohesion'],['lexical','Lexical Resource'],['grammar','Grammatical Range & Accuracy']].forEach(function(p){
+    var b = bands[p[0]];
+    if(b < 9 && DIAG_HINTS[p[0]][b+1]) fb[p[0]].push({type:'tip', text:'To move from Band ' + b + ' towards Band ' + (b+1) + ' in ' + p[1] + ': ' + DIAG_HINTS[p[0]][b+1]});
+  });
+  var headline = overall >= 7 ? ('🎉 Excellent — Band ' + overall.toFixed(1) + ' territory!') : ('📈 Estimated Band ' + overall.toFixed(1) + ' — the breakdown below shows your fastest gains.');
+  return { bands: bands, overall: overall, feedback: fb, wordCount: wc, headline: headline };
+}
+
+function analyzeTask1(question, raw, hasChart){
+  var words = wordsOf(raw), wc = words.length;
+  var sentences = raw.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).filter(function(s){ return s.trim().length > 1; });
+  var sig = sharedSignals(raw, sentences);
+  var lower = sig.lower;
+  var fb = {task:[],coherence:[],lexical:[],grammar:[]};
+  var s = {task:5,coherence:5,lexical:5,grammar:5};
+
+  if(T1_CHART_VERBS.some(function(v){ return lower.includes(v); })){ fb.task.push({type:'good', text:'A clear introduction sentence paraphrasing the task was found.'}); s.task += 1; }
+  else { fb.task.push({type:'bad', text:'No introduction detected — open by paraphrasing the task ("The chart illustrates…").'}); s.task -= 0.5; }
+  if(T1_OVERVIEW_MARKERS.some(function(m){ return lower.includes(m); })){ fb.task.push({type:'good', text:'A clear overview statement was found — required for Band 7+.'}); s.task += 1; }
+  else { fb.task.push({type:'warn', text:'No overview detected ("Overall, …"). Band 7+ is capped without one.'}); s.task -= 1; }
+  if(wc >= 150){ fb.task.push({type:'good', text:'Word count meets the 150-word minimum (' + wc + ' words).'}); s.task += 0.5; }
+  else if(wc >= 120){ fb.task.push({type:'warn', text:'Slightly under length (' + wc + ' words) — aim for 150+.'}); s.task -= 0.5; }
+  else { fb.task.push({type:'bad', text:'Too short (' + wc + ' words) — under-length responses are penalised.'}); s.task -= 1.5; }
+  var paras = raw.split(/\n\s*\n/).filter(Boolean).length;
+  if(paras >= 3){ fb.task.push({type:'good', text:'Organised into clear paragraphs (intro + overview + body).'}); }
+  else { fb.task.push({type:'warn', text:'Separate your response into paragraphs: introduction, overview, two bodies.'}); s.task -= 0.5; }
+  fb.task.push({type:'tip', text: hasChart
+    ? 'Chart image received and kept with your free report for your own reference — this offline engine scores your written description, not the image pixels.'
+    : 'No chart image was attached — Task Achievement is scored on internal consistency and plausibility only.'});
+
+  if(sig.links.length >= 3){ fb.coherence.push({type:'good', text:'Good range of cohesive devices: ' + sig.links.slice(0,6).join(', ') + '.'}); s.coherence += 1.5; }
+  else if(sig.links.length >= 1){ fb.coherence.push({type:'warn', text:'Only ' + sig.links.length + ' linking device(s) found — use 3–4 varied devices.'}); s.coherence += 0.5; }
+  else { fb.coherence.push({type:'bad', text:'No linking devices detected — connect ideas with overview, contrast and sequence markers.'}); s.coherence -= 1.5; }
+  if(sentences.length >= 6){ fb.coherence.push({type:'good', text:'Sentence count (' + sentences.length + ') suggests well-developed paragraphing.'}); }
+
+  var verbs = T1_TOPIC_VERBS.filter(function(v){ return new RegExp('\\b' + v + '\\b','i').test(lower); });
+  var phr = T1_TOPIC_PHRASES.filter(function(p){ return lower.includes(p); });
+  var variety = new Set(verbs.concat(phr)).size;
+  if(variety >= 5){ fb.lexical.push({type:'good', text:'Strong lexical range: ' + variety + ' distinct topic verbs (' + verbs.concat(phr).slice(0,7).join(', ') + ').'}); s.lexical += 1.5; }
+  else if(variety >= 2){ fb.lexical.push({type:'warn', text:'Only ' + variety + ' topic verbs found — aim for 5+ describing change/comparison.'}); s.lexical += 0.5; }
+  else { fb.lexical.push({type:'bad', text:'Very limited topic vocabulary — vary your verbs of change/comparison.'}); s.lexical -= 1.5; }
+  if(T1_BONUS.filter(function(m){ return lower.includes(m); }).length >= 2){ fb.lexical.push({type:'good', text:'Precision language detected — excellent for Band 8+.'}); s.lexical += 1; }
+  else { fb.lexical.push({type:'warn', text:'Add precision phrases ("a gap of 28 percentage points", "approximately", "a mere 5%").'}); }
+  if(sig.wordIssues.length){ sig.wordIssues.forEach(function(w){ fb.lexical.push({type:'bad', text:'Word choice: "' + w.found + '" → try "' + w.suggest + '".'}); }); s.lexical -= 0.4 * sig.wordIssues.length; }
+  else { fb.lexical.push({type:'good', text:'No informal or imprecise word choices detected.'}); }
+
+  if(sig.adv.length >= 3){ fb.grammar.push({type:'good', text: sig.adv.length + ' advanced structures detected: ' + sig.adv.slice(0,4).join('; ') + '.'}); s.grammar += 1.5; }
+  else if(sig.adv.length >= 1){ fb.grammar.push({type:'warn', text:'Only ' + sig.adv.length + ' advanced structure(s): ' + sig.adv.join('; ') + '.'}); s.grammar += 0.5; }
+  else { fb.grammar.push({type:'warn', text:'No advanced structures detected — try a passive, participial clause, or cleft sentence.'}); s.grammar -= 0.5; }
+  if(sig.grammarIssues.length){ sig.grammarIssues.forEach(function(g){ fb.grammar.push({type:'bad', text:'Grammar: ' + g.note + ' ("' + g.found + '")'}); }); s.grammar -= 0.6 * sig.grammarIssues.length; }
+  else { fb.grammar.push({type:'good', text:'No obvious grammar, article or punctuation errors detected.'}); }
+
+  var result = finalizeBands(s, fb, wc, hasChart, 1);
+  result.wordChoiceUpgrades = sig.wordIssues;
+  result.grammarNotes = sig.grammarIssues;
+  result.sentences = sentenceFeedback(sentences);
+  return result;
+}
+
+function analyzeTask2(question, raw){
+  var words = wordsOf(raw), wc = words.length;
+  var sentences = raw.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).filter(function(s){ return s.trim().length > 1; });
+  var sig = sharedSignals(raw, sentences);
+  var lower = sig.lower;
+  var fb = {task:[],coherence:[],lexical:[],grammar:[]};
+  var s = {task:5,coherence:5,lexical:5,grammar:5};
+  var paras = raw.split(/\n\s*\n/).filter(Boolean).length;
+  var lastPara = (raw.split(/\n\s*\n/).filter(Boolean).slice(-1)[0] || '').toLowerCase();
+
+  if(T2_OPINION_MARKERS.some(function(m){ return lower.includes(m); })){ fb.task.push({type:'good', text:'A clear personal position/opinion was found — required for a strong Task Response.'}); s.task += 1; }
+  else { fb.task.push({type:'warn', text:'No clear position detected ("In my opinion…", "I believe…") — state your view explicitly.'}); s.task -= 1; }
+  if(T2_CONCLUSION_MARKERS.some(function(m){ return lastPara.includes(m); }) || T2_CONCLUSION_MARKERS.some(function(m){ return lower.includes(m); })){ fb.task.push({type:'good', text:'A conclusion signal was found, summarising your position.'}); s.task += 1; }
+  else { fb.task.push({type:'warn', text:'No conclusion detected ("In conclusion…", "To sum up…") — Band 7+ needs a clear closing summary.'}); s.task -= 1; }
+  if(T2_EXAMPLE_MARKERS.some(function(m){ return lower.includes(m); })){ fb.task.push({type:'good', text:'Ideas are supported with examples — this strengthens Task Response.'}); s.task += 0.5; }
+  else { fb.task.push({type:'warn', text:'No explicit examples detected ("For example…", "such as…") — support your ideas with specifics.'}); s.task -= 0.5; }
+  if(T2_BOTHSIDES_MARKERS.some(function(m){ return lower.includes(m); })){ fb.task.push({type:'good', text:'Both sides of the argument appear to be addressed — good for "discuss both views" style questions.'}); }
+  if(wc >= 250){ fb.task.push({type:'good', text:'Word count meets the 250-word minimum (' + wc + ' words).'}); s.task += 0.5; }
+  else if(wc >= 200){ fb.task.push({type:'warn', text:'Slightly under length (' + wc + ' words) — aim for 250+.'}); s.task -= 0.5; }
+  else { fb.task.push({type:'bad', text:'Too short (' + wc + ' words) — under-length responses are penalised.'}); s.task -= 1.5; }
+  if(paras >= 4){ fb.task.push({type:'good', text:'Organised into clear paragraphs (intro, body paragraphs, conclusion).'}); }
+  else { fb.task.push({type:'warn', text:'Aim for 4+ paragraphs: introduction, two body paragraphs, conclusion.'}); s.task -= 0.5; }
+
+  if(sig.links.length >= 3){ fb.coherence.push({type:'good', text:'Good range of cohesive devices: ' + sig.links.slice(0,6).join(', ') + '.'}); s.coherence += 1.5; }
+  else if(sig.links.length >= 1){ fb.coherence.push({type:'warn', text:'Only ' + sig.links.length + ' linking device(s) found — use 3–4 varied devices.'}); s.coherence += 0.5; }
+  else { fb.coherence.push({type:'bad', text:'No linking devices detected — connect ideas with contrast, addition and sequence markers.'}); s.coherence -= 1.5; }
+  if(paras >= 4){ fb.coherence.push({type:'good', text:'Paragraph count (' + paras + ') suggests a logical structure with one main idea per paragraph.'}); }
+
+  var essayBonus = T2_BONUS.filter(function(m){ return lower.includes(m); });
+  if(essayBonus.length >= 2){ fb.lexical.push({type:'good', text:'Sophisticated topic-specific phrasing detected — excellent for Band 8+.'}); s.lexical += 1.5; }
+  else if(essayBonus.length >= 1){ fb.lexical.push({type:'warn', text:'Some higher-level phrasing found — use more variety for a higher band.'}); s.lexical += 0.5; }
+  else { fb.lexical.push({type:'warn', text:'Try more sophisticated topic phrasing ("play a pivotal role", "far outweigh the drawbacks").'}); }
+  if(sig.wordIssues.length){ sig.wordIssues.forEach(function(w){ fb.lexical.push({type:'bad', text:'Word choice: "' + w.found + '" → try "' + w.suggest + '".'}); }); s.lexical -= 0.4 * sig.wordIssues.length; }
+  else { fb.lexical.push({type:'good', text:'No informal or imprecise word choices detected.'}); }
+
+  if(sig.adv.length >= 3){ fb.grammar.push({type:'good', text: sig.adv.length + ' advanced structures detected: ' + sig.adv.slice(0,4).join('; ') + '.'}); s.grammar += 1.5; }
+  else if(sig.adv.length >= 1){ fb.grammar.push({type:'warn', text:'Only ' + sig.adv.length + ' advanced structure(s): ' + sig.adv.join('; ') + '.'}); s.grammar += 0.5; }
+  else { fb.grammar.push({type:'warn', text:'No advanced structures detected — try a passive, participial clause, or cleft sentence.'}); s.grammar -= 0.5; }
+  if(sig.grammarIssues.length){ sig.grammarIssues.forEach(function(g){ fb.grammar.push({type:'bad', text:'Grammar: ' + g.note + ' ("' + g.found + '")'}); }); s.grammar -= 0.6 * sig.grammarIssues.length; }
+  else { fb.grammar.push({type:'good', text:'No obvious grammar, article or punctuation errors detected.'}); }
+
+  var result = finalizeBands(s, fb, wc, false, 2);
+  result.wordChoiceUpgrades = sig.wordIssues;
+  result.grammarNotes = sig.grammarIssues;
+  result.sentences = sentenceFeedback(sentences);
+  return result;
+}
+
+function localAnalyze(task, question, raw, hasChart){
+  return task === 1 ? analyzeTask1(question, raw, hasChart) : analyzeTask2(question, raw);
+}
+
+/* =====================================================
+   AI EXAMINER WIZARD — button → Task 1/2 → correct form →
+   instant, fully offline scoring → animated results
+   ===================================================== */
+(function(){
+  var wizard = document.getElementById('examinerWizard');
+  if(!wizard) return;
+  var closeBtn = document.getElementById('wizClose');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#wizDots span'));
+  var STEP_ORDER = ['pick','form','loading','result'];
+  var steps = {};
+  document.querySelectorAll('.wiz-step').forEach(function(el){ steps[el.dataset.step] = el; });
+
+  var state = {
+    task: 1,
+    chartDataUrl: null,
+    inputMode: 'upload',            // 'upload' | 'type'
+    essayTextFromFile: null,
+    lastResult: null,
+    lastMeta: null
+  };
+
+  function setStep(name){
+    Object.keys(steps).forEach(function(k){ steps[k].classList.toggle('active', k === name); });
+    var idx = STEP_ORDER.indexOf(name);
+    dots.forEach(function(d, i){
+      d.classList.toggle('on', i === idx);
+      d.classList.toggle('done', idx > -1 && i < idx);
+    });
+    wizard.scrollTop = 0;
+  }
+
+  function openWizard(){
+    wizard.classList.add('open');
+    wizard.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    resetForm();
+    setStep('pick');
+  }
+  function closeWizard(){
+    wizard.classList.remove('open');
+    wizard.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    stopLoadingLines();
+  }
+  var openBtn = document.getElementById('openExaminerBtn');
+  if(openBtn) openBtn.addEventListener('click', openWizard);
+  closeBtn.addEventListener('click', closeWizard);
+  wizard.addEventListener('click', function(e){ if(e.target === wizard) closeWizard(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && wizard.classList.contains('open')) closeWizard(); });
+
+  /* ---- reset ---- */
+  function resetForm(){
+    state.chartDataUrl = null;
+    state.essayTextFromFile = null;
+    document.getElementById('wizQuestion').value = '';
+    document.getElementById('wizEssayText').value = '';
+    document.getElementById('wizWordCount').textContent = '0 words';
+    document.getElementById('wizFileNote').classList.remove('show');
+    document.getElementById('wizFileNote').textContent = '';
+    document.getElementById('wizChartDrop').classList.remove('has-file');
+    document.getElementById('wizChartThumb').src = '';
+    document.getElementById('wizErr').classList.remove('show');
+    document.getElementById('wizChartInput').value = '';
+    document.getElementById('wizEssayFileInput').value = '';
+    selectEssayTab(0);
+  }
+
+  /* ---- step 1: pick task ---- */
+  function pickTask(n){
+    state.task = n;
+    var chartField = document.getElementById('wizChartField');
+    var qLabel = document.getElementById('wizQuestionLabel');
+    var qBox = document.getElementById('wizQuestion');
+    var chip = document.getElementById('wizTaskChip');
+    if(n === 1){
+      chartField.style.display = '';
+      qLabel.textContent = '✍️ Task 1 question / prompt';
+      qBox.placeholder = 'Paste the exact question you were given, e.g. “The chart below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011. Summarise the information…”';
+      chip.textContent = 'Task 1';
+    } else {
+      chartField.style.display = 'none';
+      qLabel.textContent = '🧠 Task 2 topic / question';
+      qBox.placeholder = 'Paste the exact topic question, e.g. “Some people think that the best way to reduce crime is to give longer prison sentences. Others believe there are better alternative ways. Discuss both views and give your opinion.”';
+      chip.textContent = 'Task 2';
+    }
+    setStep('form');
+  }
+  document.getElementById('wizPickT1').addEventListener('click', function(){ pickTask(1); });
+  document.getElementById('wizPickT2').addEventListener('click', function(){ pickTask(2); });
+  document.getElementById('wizBackToPick').addEventListener('click', function(){ setStep('pick'); });
+
+  /* ---- essay input tabs ---- */
+  var essayTabs = [document.getElementById('wizTabUpload'), document.getElementById('wizTabType')];
+  var essayPanels = [document.getElementById('wizPanelUpload'), document.getElementById('wizPanelType')];
+  function selectEssayTab(i){
+    state.inputMode = i === 0 ? 'upload' : 'type';
+    essayTabs.forEach(function(t, j){ t.setAttribute('aria-selected', i === j ? 'true' : 'false'); essayPanels[j].hidden = i !== j; });
+  }
+  essayTabs.forEach(function(t, i){ t.addEventListener('click', function(){ selectEssayTab(i); }); });
+
+  document.getElementById('wizEssayText').addEventListener('input', function(e){
+    var v = e.target.value.trim();
+    var n = v ? v.split(/\s+/).filter(Boolean).length : 0;
+    document.getElementById('wizWordCount').textContent = n + ' words';
+  });
+
+  /* ---- chart image dropzone (preview only — not analysed offline) ---- */
+  var chartDrop = document.getElementById('wizChartDrop');
+  var chartInput = document.getElementById('wizChartInput');
+  ['dragenter','dragover'].forEach(function(ev){ chartDrop.addEventListener(ev, function(e){ e.preventDefault(); chartDrop.classList.add('dragover'); }); });
+  ['dragleave','drop'].forEach(function(ev){ chartDrop.addEventListener(ev, function(e){ e.preventDefault(); chartDrop.classList.remove('dragover'); }); });
+  chartDrop.addEventListener('drop', function(e){ if(e.dataTransfer.files.length) handleChartFile(e.dataTransfer.files[0]); });
+  chartInput.addEventListener('change', function(){ if(chartInput.files.length) handleChartFile(chartInput.files[0]); });
+  function handleChartFile(file){
+    if(!/^image\//.test(file.type)){ showErr('Please upload an image file (PNG, JPG or WEBP) for the chart.'); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var dataUrl = String(reader.result || '');
+      state.chartDataUrl = dataUrl;
+      document.getElementById('wizChartThumb').src = dataUrl;
+      chartDrop.classList.add('has-file');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---- essay file dropzone: TXT parsed directly, DOCX via mammoth.js, PDF via pdf.js — all client-side, no server ---- */
+  var essayDrop = document.getElementById('wizEssayDrop');
+  var essayFileInput = document.getElementById('wizEssayFileInput');
+  ['dragenter','dragover'].forEach(function(ev){ essayDrop.addEventListener(ev, function(e){ e.preventDefault(); essayDrop.classList.add('dragover'); }); });
+  ['dragleave','drop'].forEach(function(ev){ essayDrop.addEventListener(ev, function(e){ e.preventDefault(); essayDrop.classList.remove('dragover'); }); });
+  essayDrop.addEventListener('drop', function(e){ if(e.dataTransfer.files.length) handleEssayFile(e.dataTransfer.files[0]); });
+  essayFileInput.addEventListener('change', function(){ if(essayFileInput.files.length) handleEssayFile(essayFileInput.files[0]); });
+  var noteEl = document.getElementById('wizFileNote');
+  function noteOk(msg){ state_setNote('✅ ' + msg, true); }
+  function noteBad(msg){ state.essayTextFromFile = null; state_setNote('⚠️ ' + msg, true); }
+  function state_setNote(text, show){ noteEl.textContent = text; noteEl.classList.toggle('show', !!show); }
+  function ensurePdfWorker(){
+    if(window.pdfjsLib && pdfjsLib.GlobalWorkerOptions && !pdfjsLib.GlobalWorkerOptions.workerSrc){
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  }
+  function extractPdfText(arrayBuffer){
+    ensurePdfWorker();
+    return pdfjsLib.getDocument({data: arrayBuffer}).promise.then(function(pdf){
+      var pagePromises = [];
+      for(var i = 1; i <= pdf.numPages; i++){
+        pagePromises.push(pdf.getPage(i).then(function(page){
+          return page.getTextContent().then(function(tc){ return tc.items.map(function(it){ return it.str; }).join(' '); });
+        }));
+      }
+      return Promise.all(pagePromises).then(function(pages){ return pages.join('\n\n'); });
+    });
+  }
+  function handleEssayFile(file){
+    var ext = (file.name.split('.').pop() || '').toLowerCase();
+    state_setNote('⏳ Reading ' + file.name + '…', true);
+    if(ext === 'txt'){
+      var r = new FileReader();
+      r.onload = function(){
+        state.essayTextFromFile = String(r.result || '');
+        noteOk(file.name + ' loaded (~' + wordsOf(state.essayTextFromFile).length + ' words).');
+      };
+      r.readAsText(file);
+    } else if(ext === 'docx'){
+      if(!window.mammoth){ noteBad('The DOCX reader is still loading — wait a second and try again, or switch to "Type live".'); return; }
+      var r2 = new FileReader();
+      r2.onload = function(){
+        mammoth.extractRawText({arrayBuffer: r2.result}).then(function(result){
+          state.essayTextFromFile = result.value || '';
+          noteOk(file.name + ' loaded (~' + wordsOf(state.essayTextFromFile).length + ' words).');
+        }).catch(function(){ noteBad('Could not read that .docx file. Please try "Type live" instead.'); });
+      };
+      r2.readAsArrayBuffer(file);
+    } else if(ext === 'pdf'){
+      if(!window.pdfjsLib){ noteBad('The PDF reader is still loading — wait a second and try again, or switch to "Type live".'); return; }
+      var r3 = new FileReader();
+      r3.onload = function(){
+        extractPdfText(r3.result).then(function(text){
+          state.essayTextFromFile = text;
+          noteOk(file.name + ' loaded (~' + wordsOf(text).length + ' words).');
+        }).catch(function(){ noteBad('Could not read that PDF (it may be a scanned image, not real text). Please try "Type live" instead.'); });
+      };
+      r3.readAsArrayBuffer(file);
+    } else if(ext === 'png' || ext === 'jpg' || ext === 'jpeg'){
+      noteBad('Photos of handwritten essays can\'t be read offline. Please retype your essay in "Type live" instead.');
+    } else {
+      noteBad('Please upload a TXT, DOCX, or PDF file — or switch to "Type live".');
+    }
+  }
+
+  /* ---- validation + submit ---- */
+  function showErr(msg){
+    var e = document.getElementById('wizErr');
+    e.textContent = msg;
+    void e.offsetWidth;
+    e.classList.add('show');
+  }
+  function wordCountOf(s){ return wordsOf(s).length; }
+
+  function buildInput(){
+    var question = document.getElementById('wizQuestion').value.trim();
+    if(!question) return { error: state.task === 1 ? 'Please paste the Task 1 question/prompt.' : 'Please paste the Task 2 topic/question.' };
+    if(state.task === 1 && !state.chartDataUrl) return { error: 'Please attach the chart/graph/map image for Task 1.' };
+
+    var essayText;
+    if(state.inputMode === 'type'){
+      essayText = document.getElementById('wizEssayText').value.trim();
+    } else {
+      essayText = (state.essayTextFromFile || '').trim();
+      if(!essayText) return { error: 'Please upload a TXT/DOCX/PDF essay, or switch to "Type live".' };
+    }
+    if(wordCountOf(essayText) < 20) return { error: 'Please write at least ~20 words for your answer.' };
+    return { question: question, essayText: essayText };
+  }
+
+  var LOADING_LINES = {
+    1: ['Reading your report…','Checking Task Achievement…','Assessing Coherence & Cohesion…','Reviewing your Lexical Resource…','Checking Grammatical Range…','Finalising your band scores…'],
+    2: ['Reading your essay…','Checking Task Response…','Assessing Coherence & Cohesion…','Reviewing your Lexical Resource…','Checking Grammatical Range…','Finalising your band scores…']
+  };
+  var loadingTimer = null;
+  function startLoadingLines(){
+    var lines = LOADING_LINES[state.task] || LOADING_LINES[1];
+    var i = 0;
+    var el = document.getElementById('wizLoadingLine');
+    el.textContent = lines[0];
+    loadingTimer = setInterval(function(){
+      i = (i + 1) % lines.length;
+      el.style.opacity = '0';
+      setTimeout(function(){ el.textContent = lines[i]; el.style.opacity = '1'; }, 220);
+    }, 550);
+  }
+  function stopLoadingLines(){ if(loadingTimer){ clearInterval(loadingTimer); loadingTimer = null; } }
+
+  /* ---- try the real AI backend first (if deployed); silently fall back to
+     the free offline engine if it's unreachable, not configured, or errors ---- */
+  function tryBackend(payload, timeoutMs){
+    if(!window.fetch){ return Promise.reject(new Error('fetch unavailable')); }
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs) : null;
+    return fetch('/api/assess', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      return r.json().then(function(data){
+        if(!r.ok || !data || !data.ok) throw new Error((data && data.message) || 'backend not available');
+        return data.result;
+      });
+    }).catch(function(err){
+      if(timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  document.getElementById('wizSubmit').addEventListener('click', function(){
+    document.getElementById('wizErr').classList.remove('show');
+    var built = buildInput();
+    if(built.error){ showErr(built.error); return; }
+    state.lastMeta = { task: state.task, question: built.question, chartDataUrl: state.chartDataUrl };
+    setStep('loading');
+    startLoadingLines();
+
+    var minDelay = new Promise(function(resolve){ setTimeout(resolve, 1100 + Math.random() * 700); });
+    var backendPayload = { task: state.task, question: built.question, essayText: built.essayText };
+    if(state.task === 1 && state.chartDataUrl){
+      var comma = state.chartDataUrl.indexOf(',');
+      backendPayload.chartImageBase64 = state.chartDataUrl.slice(comma + 1);
+      var mt = state.chartDataUrl.slice(5, state.chartDataUrl.indexOf(';'));
+      backendPayload.chartImageMediaType = mt || 'image/png';
+    }
+
+    Promise.all([tryBackend(backendPayload, 25000), minDelay]).then(function(arr){
+      stopLoadingLines();
+      renderResult(arr[0], 'ai');
+      setStep('result');
+    }).catch(function(){
+      // Backend not deployed/configured/reachable — fall back to the free offline engine.
+      minDelay.then(function(){
+        stopLoadingLines();
+        try{
+          var result = localAnalyze(state.task, built.question, built.essayText, !!state.chartDataUrl);
+          renderResult(result, 'offline');
+          setStep('result');
+        }catch(err){
+          document.getElementById('wizErrTitle').textContent = 'Something went wrong';
+          document.getElementById('wizErrMsg').textContent = 'Could not analyse this essay — please check your text and try again.';
+          setStep('error');
+        }
+      });
+    });
+  });
+  document.getElementById('wizRetry').addEventListener('click', function(){ setStep('form'); });
+  document.getElementById('wizRestart').addEventListener('click', function(){ resetForm(); setStep('pick'); });
+
+  /* ---- render result ---- */
+  var DIAG_CRITERIA = [
+    {key:'task', icon:'🎯', label1:'Task Achievement', label2:'Task Response'},
+    {key:'coherence', icon:'🔗', label1:'Coherence & Cohesion', label2:'Coherence & Cohesion'},
+    {key:'lexical', icon:'🔤', label1:'Lexical Resource', label2:'Lexical Resource'},
+    {key:'grammar', icon:'🧩', label1:'Grammatical Range & Accuracy', label2:'Grammatical Range & Accuracy'}
+  ];
+  var EMOJI = {good:'✅', warn:'⚠️', bad:'❌', tip:'💡'};
+
+  function renderResult(res, source){
+    state.lastResult = res;
+    state.lastSource = source || 'offline';
+    var badge = document.getElementById('wizSourceBadge');
+    if(state.lastSource === 'ai'){
+      badge.textContent = '🤖 AI diagnostic';
+      badge.className = 'wiz-source-badge ai';
+    } else {
+      badge.textContent = '⚡ Offline estimate';
+      badge.className = 'wiz-source-badge offline';
+    }
+    document.getElementById('wizHeadline').textContent = res.headline || ('Estimated Band ' + Number(res.overall).toFixed(1));
+    var wcNote = (res.wordCount || 0) + ' words analysed · ' + (res.wordChoiceUpgrades || []).length + ' word-choice note(s) · ' + (res.grammarNotes || []).length + ' grammar note(s) · official IELTS rounding applied.'
+      + (state.lastSource === 'offline' ? ' Deploy the free AI backend (see README) for more accurate scoring.' : '');
+    document.getElementById('wizNote').textContent = wcNote;
+
+    var numEl = document.getElementById('wizScoreNum');
+    var ring = document.getElementById('wizRingFill');
+    var C = 301.6, start = null, dur = reduceMotion ? 1 : 1500, target = Number(res.overall) || 0;
+    function roll(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = eased * target;
+      numEl.textContent = val.toFixed(1);
+      ring.style.strokeDashoffset = C - (C * (val / 9));
+      if(p < 1) requestAnimationFrame(roll); else numEl.textContent = target.toFixed(1);
+    }
+    requestAnimationFrame(roll);
+
+    var acc = document.getElementById('wizCritAcc');
+    acc.innerHTML = '';
+    var labelKey = state.task === 1 ? 'label1' : 'label2';
+    DIAG_CRITERIA.forEach(function(cr){
+      var band = (res.bands && res.bands[cr.key]) || 0;
+      var items = ((res.feedback && res.feedback[cr.key]) || []).map(function(a){
+        var t = a.type || 'tip', txt = a.text || '';
+        return '<li class="' + t + '">' + (EMOJI[t] || '💡') + ' ' + txt.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</li>';
+      }).join('');
+      var card = document.createElement('div');
+      card.className = 'dacc-card';
+      card.innerHTML = '<button class="dacc-head" aria-expanded="false">' +
+        '<span>' + cr.icon + ' ' + cr[labelKey] + '</span>' +
+        '<span style="display:flex;align-items:center;gap:12px;"><span class="band' + (band >= 7 ? ' good' : '') + '">' + band + '</span><span class="chev">▾</span></span></button>' +
+        '<div class="dacc-body"><div class="dacc-inner"><ul class="dfb">' + items + '</ul></div></div>';
+      var head = card.querySelector('.dacc-head');
+      var bodyEl = card.querySelector('.dacc-body');
+      function toggle(open){ card.classList.toggle('open', open); head.setAttribute('aria-expanded', open); bodyEl.style.maxHeight = open ? bodyEl.scrollHeight + 'px' : '0px'; }
+      head.addEventListener('click', function(){ toggle(!card.classList.contains('open')); });
+      acc.appendChild(card);
+    });
+
+    var sentBox = document.getElementById('wizSentBox');
+    sentBox.innerHTML = (res.sentences || []).map(function(sf){
+      var esc = function(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      return '<div class="wiz-sent"><div class="stext">"' + esc(sf.text) + '"</div><div class="snote">' + (sf.notes || []).map(esc).join(' &nbsp;·&nbsp; ') + '</div></div>';
+    }).join('');
+    sentBox.hidden = true;
+    document.getElementById('wizToggleSentences').textContent = '📝 Show sentence-by-sentence feedback ▾';
+
+    document.getElementById('wizDocOffer').classList.add('show');
+    if(target >= 7 && typeof confettiBurst === 'function') confettiBurst();
+  }
+
+  document.getElementById('wizToggleSentences').addEventListener('click', function(){
+    var box = document.getElementById('wizSentBox');
+    box.hidden = !box.hidden;
+    this.textContent = box.hidden ? '📝 Show sentence-by-sentence feedback ▾' : '📝 Hide sentence-by-sentence feedback ▴';
+  });
+
+  /* ---- free Word-document report ---- */
+  function escd(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function buildWizDocHtml(res, meta){
+    var name = get('forge_user_name') || 'Student';
+    var when = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+    var taskLabel = meta.task === 1 ? 'Writing Task 1' : 'Writing Task 2';
+    var labelKey = meta.task === 1 ? 'label1' : 'label2';
+    var h = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>IELTSForge Writing Report</title>';
+    h += '<style>body{font-family:Calibri,Arial,sans-serif;color:#1a2420;line-height:1.5;} h1{color:#0b6e4f;} h2{color:#0b6e4f;border-bottom:2px solid #c9a227;padding-bottom:4px;} table{border-collapse:collapse;width:100%;} td,th{border:1px solid #cbbf98;padding:7px 10px;font-size:11pt;text-align:left;vertical-align:top;} th{background:#e9f2ec;} .band{font-size:22pt;color:#0b6e4f;font-weight:bold;} img.chart{max-width:100%;border:1px solid #cbbf98;margin-top:8px;}</style></head><body>';
+    h += '<h1>IELTSF✦rge — ' + taskLabel + ' Diagnostic Report</h1>';
+    h += '<p><b>Student:</b> ' + escd(name) + ' &nbsp;·&nbsp; <b>Date:</b> ' + when + ' &nbsp;·&nbsp; <b>Word count:</b> ' + (res.wordCount || 0) + '</p>';
+    h += '<p><b>Question given:</b> ' + escd(meta.question) + '</p>';
+    if(meta.chartDataUrl){ h += '<p><b>Your chart:</b><br><img class="chart" src="' + meta.chartDataUrl + '"></p>'; }
+    h += '<h2>Overall Band Estimate</h2><p class="band">' + Number(res.overall).toFixed(1) + '</p>';
+    h += '<table><tr><th>Criterion</th><th>Band</th></tr>';
+    DIAG_CRITERIA.forEach(function(cr){ h += '<tr><td>' + cr[labelKey] + '</td><td>' + ((res.bands && res.bands[cr.key]) || 0) + '</td></tr>'; });
+    h += '</table>';
+    DIAG_CRITERIA.forEach(function(cr){
+      h += '<h2>' + cr[labelKey] + ' — Band ' + ((res.bands && res.bands[cr.key]) || 0) + '</h2><ul>';
+      ((res.feedback && res.feedback[cr.key]) || []).forEach(function(a){ h += '<li>' + (EMOJI[a.type] || '💡') + ' ' + escd(a.text) + '</li>'; });
+      h += '</ul>';
+    });
+    if((res.wordChoiceUpgrades || []).length){
+      h += '<h2>Word-Choice Upgrades</h2><table><tr><th>You wrote</th><th>Band 7+ alternative</th></tr>';
+      res.wordChoiceUpgrades.forEach(function(w){ h += '<tr><td>' + escd(w.found) + '</td><td>' + escd(w.suggest) + '</td></tr>'; });
+      h += '</table>';
+    }
+    if((res.grammarNotes || []).length){
+      h += '<h2>Grammar Notes</h2><ul>';
+      res.grammarNotes.forEach(function(g){ h += '<li>❌ ' + escd(g.note) + ' <i>(' + escd(g.found) + ')</i></li>'; });
+      h += '</ul>';
+    }
+    h += '<h2>Sentence-by-Sentence Feedback</h2><table><tr><th style="width:55%">Your sentence</th><th>Feedback</th></tr>';
+    (res.sentences || []).forEach(function(sf){ h += '<tr><td><i>' + escd(sf.text) + '</i></td><td>' + (sf.notes || []).map(escd).join('<br>') + '</td></tr>'; });
+    h += '</table>';
+    h += '<p style="margin-top:24px;color:#67716a;font-size:9pt;">Generated free by IELTSForge Academy · t.me/ieltsforge_uz · scored against the official IELTS Writing band descriptors by an offline, in-browser engine. This is a study aid, not an official IELTS result.</p>';
+    h += '</body></html>';
+    return h;
+  }
+  document.getElementById('wizDocYes').addEventListener('click', function(){
+    if(!state.lastResult || !state.lastMeta) return;
+    var blob = new Blob(['﻿', buildWizDocHtml(state.lastResult, state.lastMeta)], {type:'application/msword'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'IELTSForge-Writing-Report-Band-' + Number(state.lastResult.overall).toFixed(1) + '.doc';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    showToast('📄 Your free report is downloading — open it in Word. Good luck! 🍀');
+  });
+  document.getElementById('wizDocNo').addEventListener('click', function(){
+    document.getElementById('wizDocOffer').classList.remove('show');
+    showToast("No problem — it stays free whenever you want it. 😊");
+  });
+})();
+
+/* =====================================================
+   SCRAMBLE HEADLINE — letters fly in from everywhere,
+   settle in beautiful chaos, and snap into order when
+   "Start learning" is clicked.
+   ===================================================== */
+(function(){
+  var stage = document.getElementById('scrambleStage');
+  var h1 = document.getElementById('scrambleH1');
+  var cta = document.getElementById('stageCta');
+  if(!stage || !h1) return;
+
+  var LINES = ['Forge your writing', 'to Band 7 and beyond'];
+  var FONTS = ["'Inter',sans-serif", "'Playfair Display',Georgia,serif", "'Caveat',cursive", "'Space Grotesk',sans-serif"];
+  var SCATTER_COLORS = ['#0b6e4f','#c9a227','#073f2d','#8a6c1f','#0f8a63','#b3261e'];
+  /* assembled colours: line 1 = ink; line 2 = smooth green→gold→deep-green gradient, letter by letter */
+  function lerp(a, b, t){ return Math.round(a + (b - a) * t); }
+  function gradColor(t){
+    var stops = [[7,63,45],[11,110,79],[201,162,39],[7,63,45]];
+    var seg = Math.min(2, Math.floor(t * 3)), lt = t * 3 - seg;
+    var A = stops[seg], B = stops[seg + 1];
+    return 'rgb(' + lerp(A[0],B[0],lt) + ',' + lerp(A[1],B[1],lt) + ',' + lerp(A[2],B[2],lt) + ')';
+  }
+
+  /* build letter spans */
+  var letters = [];
+  LINES.forEach(function(line, li){
+    var n = line.length;
+    for(var i = 0; i < n; i++){
+      var ch = line[i];
+      var sp = document.createElement('span');
+      sp.className = 'sl';
+      sp.textContent = ch === ' ' ? '\u00A0' : ch;
+      sp.dataset.final = (li === 0) ? 'var(--ink)' : gradColor(i / (n - 1));
+      h1.appendChild(sp);
+      letters.push(sp);
+    }
+    if(li === 0) h1.appendChild(document.createElement('br'));
+  });
+
+  if(reduceMotion){
+    letters.forEach(function(sp){ sp.style.color = sp.dataset.final; });
+    cta.style.position = 'static';
+    cta.style.transform = 'none';
+    stage.insertBefore(cta, null);
+    cta.addEventListener('click', openChooser);
+    return;
+  }
+
+  var assembled = false;
+  /* measure the tidy layout, then freeze + scatter */
+  requestAnimationFrame(function(){
+    var hr = h1.getBoundingClientRect();
+    var stageW = hr.width, stageH = hr.height;
+    letters.forEach(function(sp){
+      var r = sp.getBoundingClientRect();
+      sp.dataset.tx = (r.left - hr.left);
+      sp.dataset.ty = (r.top - hr.top);
+    });
+    h1.style.height = stageH + 'px';
+    letters.forEach(function(sp){
+      sp.style.position = 'absolute';
+      sp.style.left = sp.dataset.tx + 'px';
+      sp.style.top = sp.dataset.ty + 'px';
+      /* beautiful chaos: random offset within the stage, random tilt, font, colour, size */
+      var tx = parseFloat(sp.dataset.tx), ty = parseFloat(sp.dataset.ty);
+      var sx = (Math.random() * (stageW - 46)) + 8 - tx;
+      var sy = (Math.random() * (stageH + 70)) - 35 - ty;
+      var rot = (Math.random() * 76 - 38).toFixed(1);
+      sp.dataset.scatter = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) rotate(' + rot + 'deg)';
+      sp.style.fontFamily = FONTS[Math.floor(Math.random() * FONTS.length)];
+      sp.style.fontSize = (75 + Math.random() * 55).toFixed(0) + '%';
+      sp.style.color = SCATTER_COLORS[Math.floor(Math.random() * SCATTER_COLORS.length)];
+      sp.style.opacity = '0';
+      sp.style.transform = sp.dataset.scatter;
+    });
+  });
+
+  /* entrance: every letter flies in from a different random direction */
+  var entered = false;
+  function flyIn(){
+    if(entered || assembled) return;
+    entered = true;
+    letters.forEach(function(sp, i){
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 520 + Math.random() * 620;
+      var fromX = Math.cos(ang) * dist, fromY = Math.sin(ang) * dist;
+      sp.animate([
+        { transform:'translate(' + fromX + 'px,' + fromY + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)', opacity:0 },
+        { transform: sp.dataset.scatter, opacity:1 }
+      ], { duration: 850 + Math.random() * 650, delay: i * 16 + Math.random() * 350,
+           easing:'cubic-bezier(.2,.85,.25,1)', fill:'forwards' });
+    });
+  }
+  var gb = document.getElementById('gateBtn');
+  if(gb) gb.addEventListener('click', function(){ setTimeout(flyIn, 550); });
+  else setTimeout(flyIn, 600);
+  setTimeout(function(){ if(!entered) flyIn(); }, 9000); /* safety net */
+
+  /* click "Start learning" → letters snap back into perfect order */
+  cta.addEventListener('click', function(){
+    if(assembled) return;
+    assembled = true;
+    stage.classList.add('done');
+    var maxDone = 0;
+    letters.forEach(function(sp){
+      var delay = Math.random() * 380;
+      var dur = 820 + Math.random() * 420;
+      maxDone = Math.max(maxDone, delay + dur);
+      sp.style.opacity = '1';
+      sp.animate([
+        { transform: sp.dataset.scatter },
+        { transform: 'translate(0,0) rotate(0deg)' }
+      ], { duration: dur, delay: delay, easing:'cubic-bezier(.2,.85,.25,1)', fill:'forwards' });
+      /* halfway through the flight, morph into the clean typeface & final colour */
+      setTimeout(function(){
+        sp.style.fontFamily = '';
+        sp.style.fontSize = '';
+        sp.style.color = sp.dataset.final;
+      }, delay + dur * 0.55);
+    });
+    /* once the headline has fully re-formed, open the Task 1 / Task 2 chooser */
+    setTimeout(openChooser, maxDone + 450);
+  });
+})();
+</script>
+
+</body>
+</html>
